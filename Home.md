@@ -9,7 +9,6 @@ where $\mathbbm{1}[\cdot]$ is the indicator function. Throughout the wiki, we as
 We define our problem formally as follows. Let $M \subseteq \Sigma^k$ be a set of distinct $k$-mers, and let $occ: M \rightarrow \mathbb{N}$ denote the number of counts of each $k$-mer. Our goal is to compute the Hamming distance profile $C = (c_1, \ldots, c_k)$, where $c_i$ denotes the total number of unordered pairs of $k$-mers at Hamming distance $i$, weighted by their occurrence counts. Formally,
 $c_i = \frac{1}{2} \sum_{\tau \in M} \sum_{\gamma \in M}
 \mathbbm{1}[hd(\tau, \gamma) = i] \cdot occ(\tau)\, occ(\gamma).
-\end{equation}
 In the following, we will consider estimating the profile by using the sketch techniques and denote the corresponding estimates by $\hat{C} = (\hat{c}_1, \ldots, \hat{c}_k)$.
 
 In many applications, only highly similar $k$-mers are of interest. In such cases, the problem reduces to computing $c_1$, the number of pairs at Hamming distance one, defined analogously by restricting the summation to pairs with $hd(\tau, \gamma) = 1$.
