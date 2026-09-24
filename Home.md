@@ -31,4 +31,10 @@ _Proof._ Consider the two bits corresponding to the $i$-th nucleotide in $\tau^b
 
 ### Estimation for Hamming Distance Profile
 
+Computing the Hamming distance profile exactly requires enumerating all pairs of $k$-mers, which is computationally expensive. To address this, we propose a sampling-based approach that estimates the profile efficiently.
+
+Given two sampling probabilities $\theta_1\in(0,1)$ and $\theta_2\in(0,1)$ and two hash functions $h_1$ and $h_2$, we construct two sketches by selecting $k$-mers $\tau$ such that $h_1(\tau) < \theta_1$ and $k$-mers $\gamma$ such that $h_2(\gamma) < \theta_2$. Intuitively, this corresponds to viewing all pairwise comparisons as a matrix and independently sampling a subset of rows and columns; only pairs that lie in the sampled rows and columns are considered. Importantly, these sketches can be constructed in a single pass over the $k$-mers, and only the sampled elements need to be stored, resulting in reduced memory usage.
+
+Using these sketches, we estimate $c_i$ for $0 \le i \le k$ as follows:
+
 ## Experiments
