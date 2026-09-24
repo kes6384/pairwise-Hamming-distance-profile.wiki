@@ -1,6 +1,9 @@
 # Pairwise Hamming Distance Profile Tool
+
 ## Abstract
+
 ## Introduction
+
 ### Preliminaries
 Let $\Sigma = \{A, T, C, G\}$ denote the alphabet, and let $\Sigma^k$ be the set of all $k$-mers of length $k$. For two $k$-mers $\tau, \gamma \in \Sigma^k$, the Hamming distance between them, denoted by $hd(\tau, \gamma)$, is defined as the number of positions at which they differ:
 $$hd(\tau, \gamma) = \sum_{i=0}^{k-1} I[\tau_i \neq \gamma_i],$$
@@ -12,5 +15,10 @@ $$I[hd(\tau, \gamma) = i] \cdot occ(\tau)\, occ(\gamma)$$.
 In the following, we will consider estimating the profile by using the sketch techniques and denote the corresponding estimates by $\hat{C} = (\hat{c}_1, \ldots, \hat{c}_k)$.
 
 In many applications, only highly similar $k$-mers are of interest. In such cases, the problem reduces to computing $c_1$, the number of pairs at Hamming distance one, defined analogously by restricting the summation to pairs with $hd(\tau, \gamma) = 1$.
+
 ## Methods
+We first describe an efficient procedure for computing the Hamming distance between two $k$-mers. Each nucleotide is encoded using two bits, i.e., $A=00$, $C=01$, $G=10$, and $T=11$, so that each $k$-mer can be represented as a $2k$-bit string. Given two encoded $k$-mers $\tau^b$ and $\gamma^b$, we use bitwise XOR ($\tau^b \oplus \gamma^b$) and bitwise OR ($\tau^b || \gamma^b$): $\sum_{i=0}^{k-1} {((\tau_i^b \oplus \gamma_i^b) || (\tau_(i+1)^b \oplus \gamma_(i+1)^b))}$.
+
+Intuitively, the XOR operation highlights mismatches between corresponding nucleotides: for each position, the resulting two-bit block is zero if and only if the nucleotides are identical. By examining each two-bit block and counting the number of non-zero blocks, we obtain the Hamming distance. To obtain a fast runtime in the tool, we achieve this by first creating two masks of each $k$-mer: one where all even-bits are set to zero (we will call this $\tau_odd$ and $\gamma_odd$), and one where all odd-bits are set to zero $(\tau_even and \gamma_even)$. This allows us to then compute $(\tau_i^b \oplus \gamma_i^b)$ and $(\tau_(i+1)^b \oplus \gamma_(i+1)^b)$ by computing $evens = (\tau_even \oplus \gamma_even)$ and $odds = (\tau_odd \oplus \gamma_odd)$. Then, to check if a two-bit block contained two matching bits, we compare $evens$ to $odds$ using bitwise OR ($result = (evens << 1) || odds$). We shift the bits of $evens$ to the left by one so that the bits of $evens$ and $odds$ align according to the two-bit block they belong to. Finally, the algorithm returns the population count of $result$.
+
 ## Experiments
