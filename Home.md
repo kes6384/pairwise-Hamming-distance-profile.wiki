@@ -7,7 +7,9 @@
 ### Preliminaries
 
 Let $\Sigma = \{A, T, C, G\}$ denote the alphabet, and let $\Sigma^k$ be the set of all $k$-mers of length $k$. For two $k$-mers $\tau, \gamma \in \Sigma^k$, the Hamming distance between them, denoted by $\text{HD}(\tau, \gamma)$, is defined as the number of positions at which they differ:
+
 $$\text{HD}(\tau, \gamma) = \sum_{i=0}^{k-1} I[\tau_i \neq \gamma_i],$$
+
 where $I[\cdot]$ is the indicator function. Throughout the wiki, we assume access to a hash function $h : \Sigma^k \rightarrow [0,1]$ that maps each $k$-mer uniformly at random to the unit interval.
 
 We define our problem formally as follows. Let $M \subseteq \Sigma^k$ be a set of distinct $k$-mers, and let $occ: M \rightarrow \mathbb{N}$ denote the number of counts of each $k$-mer. Our goal is to compute the Hamming distance profile $C = (c_1, \ldots, c_k)$, where $c_i$ denotes the total number of unordered pairs of $k$-mers at Hamming distance $i$, weighted by their occurrence counts. Formally,  
@@ -29,12 +31,110 @@ Intuitively, the XOR operation highlights mismatches between corresponding nucle
 
 _Proof._ Consider the two bits corresponding to the $i$-th nucleotide in $\tau^b$ and $\gamma^b$. The $i$-th nucleotides of $\tau^b$ and $\gamma^b$ are equal if and only if both of the bits are equal. Therefore, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \neq \gamma^b_i$ or $\tau^b_{i+1} \neq \gamma^b_{i+1}$. Thus, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1} = 1$. So, $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1}$ can be used as an indicator, which is equal to one if and only if the $i$-th nucleotides in $\tau$ and $\gamma$ are equivalent. Therefore, summing over all $i$ gives $\sum_{i=0}^{k-1}((\tau_i^b \oplus \gamma_i^b) || (\tau_{i+1}^b \oplus \gamma_{i+1}^b)) = \text{HD}(\tau, \gamma)$. 
 
-### Estimation for Hamming Distance Profile
+### Estimation of Hamming Distance Profile
 
 Computing the Hamming distance profile exactly requires enumerating all pairs of $k$-mers, which is computationally expensive. To address this, we propose a sampling-based approach that estimates the profile efficiently.
 
 Given two sampling probabilities $\theta_1\in(0,1)$ and $\theta_2\in(0,1)$ and two hash functions $h_1$ and $h_2$, we construct two sketches by selecting $k$-mers $\tau$ such that $h_1(\tau) < \theta_1$ and $k$-mers $\gamma$ such that $h_2(\gamma) < \theta_2$. Intuitively, this corresponds to viewing all pairwise comparisons as a matrix and independently sampling a subset of rows and columns; only pairs that lie in the sampled rows and columns are considered. Importantly, these sketches can be constructed in a single pass over the $k$-mers, and only the sampled elements need to be stored, resulting in reduced memory usage.
 
 Using these sketches, we estimate $c_i$ for $0 \le i \le k$ as follows:
+
+$$
+\begin{equation}
+    \hat{c_i} = \begin{cases}
+    \frac{1}{2 \cdot \theta_1 \cdot \theta_2} \sum_{\tau \in M} \sum_{\gamma \in M} I[\text{HD}(\tau, \gamma) = i] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma) \text{if $i > 0$} \\
+    \frac{1}{2 \cdot \theta} \sum_{\tau \in M} \sum_{\gamma \in M} I[\text{HD}(\tau, \gamma) = i] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma) \text{if $i = 0$}
+    \end{cases}
+\end{equation}
+$$
+
+where:
+
+$$
+\[
+X^{\{\tau,\gamma\}} = 
+\begin{cases}
+1 & \text{if $h_1(\tau) < \theta_1$ and $h_2(\gamma) < \theta_2$} \\
+0 & \text{otherwise}
+\end{cases}
+\]
+$$
+
+**Theorem 2.** $\hat{c_i}$ _is an unbiased estimator of_ $c_i$ _when_ $i > 0$.
+_Proof._ We know that when $i > 0$, $\mathbb{E}[\hat{c_i}] = \mathbb{E}[\frac{1}{2 \cdot \theta_1 \cdot \theta_2} \sum_{\tau \in M} \sum_{\gamma \in M}  I[\text{HD}(\tau, \gamma) = i] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)]$. Using the linearity property of expectation,
+
+$$
+\[
+\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta_1 \cdot \theta_2}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma) \cdot \mathbb{E}[X^{\tau,\gamma}].
+\]
+$$
+
+Using the definition of $X$,
+
+$$
+\[
+\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta_1 \cdot \theta_2}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma) \cdot (1\cdot(\theta_1 \cdot \theta_2) + 0).
+\]
+$$
+
+Since $\theta_1$ and $\theta_2$ are constants, this further simplifies to
+
+$$
+\[
+\frac{1}{2 \cdot \theta_1 \cdot \theta_2}\cdot(\theta_1\cdot\theta_2)\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma).
+\]
+$$
+
+Thus,
+
+$$
+\[
+\mathbb{E}[\hat{c_i}] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I[\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma) = c_i.
+\]
+$$
+
+Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i > 0$.
+
+**Theorem 3.** $\hat{c_i}$ _is an unbiased estimator of_ $c_i$ _when_ $i = 0$.
+_Proof._ We know that when $i = 0$, $\mathbb{E}[\hat{c_i}] = \mathbb{E}[\frac{1}{2 \cdot \theta} \sum_{\tau \in M} \sum_{\gamma \in M} I[\text{HD}(\tau, \gamma) = 0] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)]$. Using the linearity property of expectation,
+
+$$
+\[
+\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma) \cdot \mathbb{E}[X^{\tau,\gamma}].
+\]
+$$
+
+When $i = 0$, only the terms where $\tau=\gamma$ matter, since $\text{hd}(\tau,\gamma) = 0$ if and only if $\tau = \gamma$. So, all other terms will go to zero due to the indicator function. Thus, $X^{\{\tau,\gamma\}}=X^{\{\tau,\tau\}}$. Using the definition of $X$, then,
+
+$$
+\[
+\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma) \cdot (1\cdot(\theta) + 0).
+\]
+$$
+
+Since $\theta$ is a constant, this further simplifies to
+
+$$
+\[
+\frac{1}{2 \cdot \theta}\cdot(\theta)\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma).
+\]
+$$
+
+Thus,
+
+$$
+\[
+\mathbb{E}[\hat{c_0}] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I[\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma) = c_0.
+\]
+$$
+
+Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i = 0$.
+
+The above sampling scheme also leads to significant computational savings. 
+In the full profile setting, computing the Hamming distance profile requires evaluating all pairs of $k$-mers, resulting in $O(|M|^2 \cdot k)$ time. 
+
+In contrast, under the sampling scheme, only a $\theta_1$ fraction of $k$-mers are selected as rows and a $\theta_2$ fraction as columns. As a result, the expected number of pairs evaluated is reduced to $\theta_1 \theta_2 |M|^2$, leading to an expected running time of $O(\theta_1 \theta_2 |M|^2 \cdot k)$. 
+
+In addition, the sketches can be constructed in a single pass over the data in $O(|M|)$ time, and require only $O(\theta_1 |M| + \theta_2 |M|)$ space.
 
 ## Experiments
