@@ -61,6 +61,7 @@ X^{\{\tau,\gamma\}} =
 $$
 
 **Theorem 2.** $\hat{c_i}$ _is an unbiased estimator of_ $c_i$ _when_ $i > 0$.
+
 _Proof._ We know that when $i > 0$, $\mathbb{E}[\hat{c_i}] = \mathbb{E}[\frac{1}{2 \cdot \theta_1 \cdot \theta_2} \sum_{\tau \in M} \sum_{\gamma \in M}  I[\text{HD}(\tau, \gamma) = i] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)]$. Using the linearity property of expectation,
 
 $$
@@ -96,6 +97,7 @@ $$
 Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i > 0$.
 
 **Theorem 3.** $\hat{c_i}$ _is an unbiased estimator of_ $c_i$ _when_ $i = 0$.
+
 _Proof._ We know that when $i = 0$, $\mathbb{E}[\hat{c_i}] = \mathbb{E}[\frac{1}{2 \cdot \theta} \sum_{\tau \in M} \sum_{\gamma \in M} I[\text{HD}(\tau, \gamma) = 0] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)]$. Using the linearity property of expectation,
 
 $$
