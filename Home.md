@@ -4,6 +4,10 @@
 
 ## Introduction
 
+With this tool, we study the problem of efficiently estimating the Hamming distance profile over all pairs of $k$-mers with counts, where the goal is to determine the count of $k$-mer pairs at each distance $i$ for $i = 1, 2, \ldots, k$. Rather than computing distances for individual pairs, we focus on recovering the overall distribution. To this end, we have developed two algorithms for efficient Hamming distance profiling, including an exact and approximate approach. Our methods leverage sketching techniques to achieve substantial computational savings, with theoretical guarantees of an unbiased estimator. Additionally, our tool is compatible with multithreading, allowing for further computational savings.
+
+We evaluate our methods against a naïve baseline that computes Hamming distances over all pairs of $k$-mers. We compare our sketch approach against this full-pairs baseline. Experimental results on subsequences from _Escherichia coli_ genomes demonstrate significant improvements in runtime and memory usage. In addition, we show that our sketch approach provides accurate and provably unbiased estimates of the Hamming distance profile across a range of sampling rates.
+
 ### Preliminaries
 
 Let $\Sigma = \{A, T, C, G\}$ denote the alphabet, and let $\Sigma^k$ be the set of all $k$-mers of length $k$. For two $k$-mers $\tau, \gamma \in \Sigma^k$, the Hamming distance between them, denoted by $\text{HD}(\tau, \gamma)$, is defined as the number of positions at which they differ:
