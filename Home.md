@@ -144,3 +144,7 @@ In contrast, under the sampling scheme, only a $\theta_1$ fraction of $k$-mers a
 In addition, the sketches can be constructed in a single pass over the data in $O(|M|)$ time, and require only $O(\theta_1 |M| + \theta_2 |M|)$ space.
 
 ## Experiments
+
+### Datasets
+
+To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The _E. coli_ dataset can be found in this repo ([the "test.fna" file in the test folder](/test/test.fna)), which can be used to reproduce the experiments seen here. The human genome dataset used is too large a file to uploaded to a GitHub repo, but can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). A naive algorithm for the computation of the Hamming distance profile was used as a baseline to compare to the sketch algorithm.
