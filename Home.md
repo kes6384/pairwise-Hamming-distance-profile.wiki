@@ -12,7 +12,7 @@ We evaluate our methods against a naïve baseline that computes Hamming distance
 
 Let $\Sigma = \{A, T, C, G\}$ denote the alphabet, and let $\Sigma^k$ be the set of all $k$-mers of length $k$. For two $k$-mers $\tau, \gamma \in \Sigma^k$, the Hamming distance between them, denoted by $\text{HD}(\tau, \gamma)$, is defined as the number of positions at which they differ:
 
-$$\text{HD}(\tau, \gamma) = \sum_{i=0}^{k-1} I[\tau_i \neq \gamma_i],$$
+$$\text{HD}(\tau, \gamma) = \sum_{i=0}^{k-1} I \left[\tau_i \neq \gamma_i \right],$$
 
 where $I[\cdot]$ is the indicator function. Throughout the wiki, we assume access to a hash function $h : \Sigma^k \rightarrow [0,1]$ that maps each $k$-mer uniformly at random to the unit interval.
 
@@ -27,7 +27,11 @@ In many applications, only highly similar $k$-mers are of interest. In such case
 
 ### Pairwise Hamming Distance Calculation
 
-We first describe an efficient procedure for computing the Hamming distance between two $k$-mers. Each nucleotide is encoded using two bits, i.e., $A=00$, $C=01$, $G=10$, and $T=11$, so that each $k$-mer can be represented as a $2k$-bit string. Given two encoded $k$-mers $\tau^b$ and $\gamma^b$, we use bitwise XOR ($\tau^b \oplus \gamma^b$) and bitwise OR ($\tau^b || \gamma^b$): $\sum_{i=0}^{k-1} {((\tau_{i}^{b} \oplus \gamma_{i}^{b})||(\tau_{i+1}^{b} \oplus \gamma_{i+1}^{b}))}$.
+We first describe an efficient procedure for computing the Hamming distance between two $k$-mers. Each nucleotide is encoded using two bits, i.e., $A=00$, $C=01$, $G=10$, and $T=11$, so that each $k$-mer can be represented as a $2k$-bit string. Given two encoded $k$-mers $\tau^b$ and $\gamma^b$, we use bitwise XOR ($\tau^b \oplus \gamma^b$) and bitwise OR ($\tau^b || \gamma^b$): 
+
+$$
+\sum_{i=0}^{k-1} {\left(\left(\tau_{i}^{b} \oplus \gamma_{i}^{b}\right)||\left(\tau_{i+1}^{b} \oplus \gamma_{i+1}^{b}\right)\right)}.
+$$
 
 Intuitively, the XOR operation highlights mismatches between corresponding nucleotides: for each position, the resulting two-bit block is zero if and only if the nucleotides are identical. By examining each two-bit block and counting the number of non-zero blocks, we obtain the Hamming distance. To obtain a fast runtime in the tool, we achieve this by first creating two masks of each $k$-mer: one where all even-bits are set to zero (we will call these $\tau_{odd}$ and $\gamma_{odd}$), and one where all odd-bits are set to zero ($\tau_{even}$ and $\gamma_{even}$). This then allows us to compute $(\tau_{i}^{b} \oplus \gamma_{i}^{b})$ and $(\tau_{i+1}^{b} \oplus \gamma_{i+1}^{b})$ by computing $evens = (\tau_{even} \oplus \gamma_{even})$ and $odds = (\tau_{odd} \oplus \gamma_{odd})$. Then, to check if a two-bit block contained two matching bits, we compare $evens$ to $odds$ using bitwise OR ($result = (evens << 1) || odds$). We shift the bits of $evens$ to the left by one so that the bits of $evens$ and $odds$ align according to the two-bit block they originally belonged to. Finally, the algorithm returns the population count of $result$.
 
