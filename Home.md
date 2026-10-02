@@ -12,13 +12,16 @@ We evaluate our methods against a naïve baseline that computes Hamming distance
 
 Let $\Sigma = \{A, T, C, G\}$ denote the alphabet, and let $\Sigma^k$ be the set of all $k$-mers of length $k$. For two $k$-mers $\tau, \gamma \in \Sigma^k$, the Hamming distance between them, denoted by $\text{HD}(\tau, \gamma)$, is defined as the number of positions at which they differ:
 
-$$\text{HD}(\tau, \gamma) = \sum_{i=0}^{k-1} I \left[\tau_i \neq \gamma_i \right],$$
+$$\text{HD}\left(\tau, \gamma\right) = \sum_{i=0}^{k-1} I \left[\tau_i \neq \gamma_i \right],$$
 
 where $I[\cdot]$ is the indicator function. Throughout the wiki, we assume access to a hash function $h : \Sigma^k \rightarrow [0,1]$ that maps each $k$-mer uniformly at random to the unit interval.
 
 We define our problem formally as follows. Let $M \subseteq \Sigma^k$ be a set of distinct $k$-mers, and let $occ: M \rightarrow \mathbb{N}$ denote the number of counts of each $k$-mer. Our goal is to compute the Hamming distance profile $C = (c_1, \ldots, c_k)$, where $c_i$ denotes the total number of unordered pairs of $k$-mers at Hamming distance $i$, weighted by their occurrence counts. Formally,  
-$$c_i = \frac{1}{2} \sum_{\tau \in M} \sum_{\gamma \in M}$$  
-$$I[\text{HD}(\tau, \gamma) = i] \cdot occ(\tau)\, occ(\gamma)$$.  
+
+$$c_i = \frac{1}{2} \sum_{\tau \in M} \sum_{\gamma \in M}$$
+
+$$I\left[\text{HD}(\tau, \gamma) = i\right] \cdot occ(\tau)\, occ(\gamma)$$  
+
 In the following, we will consider estimating the profile by using the sketch techniques and denote the corresponding estimates by $\hat{C} = (\hat{c}_1, \ldots, \hat{c}_k)$.
 
 In many applications, only highly similar $k$-mers are of interest. In such cases, the problem reduces to computing $c_1$, the number of pairs at Hamming distance one, defined analogously by restricting the summation to pairs with $hd(\tau, \gamma) = 1$.
@@ -30,14 +33,14 @@ In many applications, only highly similar $k$-mers are of interest. In such case
 We first describe an efficient procedure for computing the Hamming distance between two $k$-mers. Each nucleotide is encoded using two bits, i.e., $A=00$, $C=01$, $G=10$, and $T=11$, so that each $k$-mer can be represented as a $2k$-bit string. Given two encoded $k$-mers $\tau^b$ and $\gamma^b$, we use bitwise XOR ($\tau^b \oplus \gamma^b$) and bitwise OR ($\tau^b || \gamma^b$): 
 
 $$
-\sum_{i=0}^{k-1} {\left(\left(\tau_{i}^{b} \oplus \gamma_{i}^{b}\right)||\left(\tau_{i+1}^{b} \oplus \gamma_{i+1}^{b}\right)\right)}.
+\sum_{i=0}^{k-1} {\left(\left(\tau_{i}^{b} \oplus \gamma_{i}^{b}\right)||\left(\tau_{i+1}^{b} \oplus \gamma_{i+1}^{b}\right)\right)}
 $$
 
 Intuitively, the XOR operation highlights mismatches between corresponding nucleotides: for each position, the resulting two-bit block is zero if and only if the nucleotides are identical. By examining each two-bit block and counting the number of non-zero blocks, we obtain the Hamming distance. To obtain a fast runtime in the tool, we achieve this by first creating two masks of each $k$-mer: one where all even-bits are set to zero (we will call these $\tau_{odd}$ and $\gamma_{odd}$), and one where all odd-bits are set to zero ($\tau_{even}$ and $\gamma_{even}$). This then allows us to compute $(\tau_{i}^{b} \oplus \gamma_{i}^{b})$ and $(\tau_{i+1}^{b} \oplus \gamma_{i+1}^{b})$ by computing $evens = (\tau_{even} \oplus \gamma_{even})$ and $odds = (\tau_{odd} \oplus \gamma_{odd})$. Then, to check if a two-bit block contained two matching bits, we compare $evens$ to $odds$ using bitwise OR ($result = (evens << 1) || odds$). We shift the bits of $evens$ to the left by one so that the bits of $evens$ and $odds$ align according to the two-bit block they originally belonged to. Finally, the algorithm returns the population count of $result$.
 
 **Theorem 1.** _The above algorithm correctly computes the Hamming distance, i.e.,_ $\text{HD}(\tau,\gamma) = \sum_{i=0}^{k-1} y_i$.
 
-_Proof._ Consider the two bits corresponding to the $i$-th nucleotide in $\tau^b$ and $\gamma^b$. The $i$-th nucleotides of $\tau^b$ and $\gamma^b$ are equal if and only if both of the bits are equal. Therefore, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \neq \gamma^b_i$ or $\tau^b_{i+1} \neq \gamma^b_{i+1}$. Thus, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1} = 1$. So, $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1}$ can be used as an indicator, which is equal to one if and only if the $i$-th nucleotides in $\tau$ and $\gamma$ are equivalent. Therefore, summing over all $i$ gives $\sum_{i=0}^{k-1}((\tau_i^b \oplus \gamma_i^b) || (\tau_{i+1}^b \oplus \gamma_{i+1}^b)) = \text{HD}(\tau, \gamma)$. 
+_Proof._ Consider the two bits corresponding to the $i$-th nucleotide in $\tau^b$ and $\gamma^b$. The $i$-th nucleotides of $\tau^b$ and $\gamma^b$ are equal if and only if both of the bits are equal. Therefore, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \neq \gamma^b_i$ or $\tau^b_{i+1} \neq \gamma^b_{i+1}$. Thus, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1} = 1$. So, $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1}$ can be used as an indicator, which is equal to one if and only if the $i$-th nucleotides in $\tau$ and $\gamma$ are equivalent. Therefore, summing over all $i$ gives $\sum_{i=0}^{k-1}\left(\left(\tau_i^b \oplus \gamma_i^b\right) || \left(\tau_{i+1}^b \oplus \gamma_{i+1}^b\right)\right) = \text{HD}(\tau, \gamma)$. 
 
 ### Estimation of Hamming Distance Profile
 
@@ -50,8 +53,8 @@ Using these sketches, we estimate $c_i$ for $0 \le i \le k$ as follows:
 $$
 \begin{equation}
     \hat{c_i} = \begin{cases}
-    \frac{1}{2 \cdot \theta_1 \cdot \theta_2} \sum_{\tau \in M} \sum_{\gamma \in M} I[\text{HD}(\tau, \gamma) = i] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma) \text{if $i > 0$} \\
-    \frac{1}{2 \cdot \theta} \sum_{\tau \in M} \sum_{\gamma \in M} I[\text{HD}(\tau, \gamma) = i] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma) \text{if $i = 0$}
+    \frac{1}{2 \cdot \theta_1 \cdot \theta_2} \sum_{\tau \in M} \sum_{\gamma \in M} I\left[\text{HD}(\tau, \gamma) = i\right] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma) \text{if $i > 0$} \\
+    \frac{1}{2 \cdot \theta} \sum_{\tau \in M} \sum_{\gamma \in M} I\left[\text{HD}(\tau, \gamma) = i\right] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma) \text{if $i = 0$}
     \end{cases}
 \end{equation}
 $$
@@ -59,96 +62,78 @@ $$
 where:
 
 $$
-\[
 X^{\{\tau,\gamma\}} = 
 \begin{cases}
 1 & \text{if $h_1(\tau) < \theta_1$ and $h_2(\gamma) < \theta_2$} \\
 0 & \text{otherwise}
 \end{cases}
-\]
 $$
 
 **Theorem 2.** $\hat{c_i}$ _is an unbiased estimator of_ $c_i$ _when_ $i > 0$.
 
-_Proof._ We know that when $i > 0$, $\mathbb{E}[\hat{c_i}] = \mathbb{E}[\frac{1}{2 \cdot \theta_1 \cdot \theta_2} \sum_{\tau \in M} \sum_{\gamma \in M}  I[\text{HD}(\tau, \gamma) = i] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)]$. Using the linearity property of expectation,
+_Proof._ We know that when $i > 0$, $\mathbb{E}\left[\hat{c_i}\right] = \mathbb{E}\left[\frac{1}{2 \cdot \theta_1 \cdot \theta_2} \sum_{\tau \in M} \sum_{\gamma \in M}  I\left[\text{HD}(\tau, \gamma) = i\right] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)\right]$. Using the linearity property of expectation,
 
 $$
-\[
-\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta_1 \cdot \theta_2}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma) \cdot \mathbb{E}[X^{\tau,\gamma}].
-\]
+\mathbb{E}\left[\hat{c_i}\right] = \frac{1}{2 \cdot \theta_1 \cdot \theta_2}\sum_{\tau \in M}\sum_{\gamma \in M} I \left[\text{HD}(\tau, \gamma)=i\right] \cdot occ(\tau) \cdot occ(\gamma) \cdot \mathbb{E}\left[X^{\tau,\gamma}\right]
 $$
 
 Using the definition of $X$,
 
 $$
-\[
-\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta_1 \cdot \theta_2}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma) \cdot (1\cdot(\theta_1 \cdot \theta_2) + 0).
-\]
+\mathbb{E}\left[\hat{c_i}\right] = \frac{1}{2 \cdot \theta_1 \cdot \theta_2}\sum_{\tau \in M}\sum_{\gamma \in M} I \left[\text{HD}(\tau, \gamma)=i\right] \cdot occ(\tau) \cdot occ(\gamma) \cdot \left(1\cdot\left(\theta_1 \cdot \theta_2\right) + 0\right)
 $$
 
 Since $\theta_1$ and $\theta_2$ are constants, this further simplifies to
 
 $$
-\[
-\frac{1}{2 \cdot \theta_1 \cdot \theta_2}\cdot(\theta_1\cdot\theta_2)\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma).
-\]
+\mathbb{E}\left[\hat{c_i}\right] = \frac{1}{2 \cdot \theta_1 \cdot \theta_2}\cdot(\theta_1\cdot\theta_2)\sum_{\tau \in M}\sum_{\gamma \in M} I \left[\text{HD}(\tau, \gamma)=i\right] \cdot occ(\tau) \cdot occ(\gamma)
 $$
 
 Thus,
 
 $$
-\[
-\mathbb{E}[\hat{c_i}] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I[\text{HD}(\tau, \gamma)=i] \cdot occ(\tau) \cdot occ(\gamma) = c_i.
-\]
+\mathbb{E}\left[\hat{c_i}\right] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I\left[\text{HD}(\tau, \gamma)=i\right] \cdot occ(\tau) \cdot occ(\gamma) = c_i
 $$
 
 Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i > 0$.
 
 **Theorem 3.** $\hat{c_i}$ _is an unbiased estimator of_ $c_i$ _when_ $i = 0$.
 
-_Proof._ We know that when $i = 0$, $\mathbb{E}[\hat{c_i}] = \mathbb{E}[\frac{1}{2 \cdot \theta} \sum_{\tau \in M} \sum_{\gamma \in M} I[\text{HD}(\tau, \gamma) = 0] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)]$. Using the linearity property of expectation,
+_Proof._ We know that when $i = 0$, $\mathbb{E}\left[\hat{c_i}\right] = \mathbb{E}\left[\frac{1}{2 \cdot \theta} \sum_{\tau \in M} \sum_{\gamma \in M} I\left[\text{HD}(\tau, \gamma) = 0\right] \cdot X^{\{\tau,\gamma\}} \cdot occ(\tau) \cdot occ(\gamma)\right]$. Using the linearity property of expectation,
 
 $$
-\[
-\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma) \cdot \mathbb{E}[X^{\tau,\gamma}].
-\]
+\mathbb{E}\left[\hat{c_0}\right] = \frac{1}{2 \cdot \theta}\sum_{\tau \in M}\sum_{\gamma \in M} I \left[\text{HD}(\tau, \gamma)=0\right] \cdot occ(\tau) \cdot occ(\gamma) \cdot \mathbb{E}\left[X^{\tau,\gamma}\right]
 $$
 
 When $i = 0$, only the terms where $\tau=\gamma$ matter, since $\text{hd}(\tau,\gamma) = 0$ if and only if $\tau = \gamma$. So, all other terms will go to zero due to the indicator function. Thus, $X^{\{\tau,\gamma\}}=X^{\{\tau,\tau\}}$. Using the definition of $X$, then,
 
 $$
-\[
-\mathbb{E}[\hat{c_i}] = \frac{1}{2 \cdot \theta}\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma) \cdot (1\cdot(\theta) + 0).
-\]
+\mathbb{E}\left[\hat{c_0}\right] = \frac{1}{2 \cdot \theta}\sum_{\tau \in M}\sum_{\gamma \in M} I \left[\text{HD}(\tau, \gamma)=0\right] \cdot occ(\tau) \cdot occ(\gamma) \cdot (1\cdot(\theta) + 0)
 $$
 
 Since $\theta$ is a constant, this further simplifies to
 
 $$
-\[
-\frac{1}{2 \cdot \theta}\cdot(\theta)\sum_{\tau \in M}\sum_{\gamma \in M} I [\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma).
-\]
+\mathbb{E}\left[\hat{c_0}\right] = \frac{1}{2 \cdot \theta}\cdot(\theta)\sum_{\tau \in M}\sum_{\gamma \in M} I \left[\text{HD}(\tau, \gamma)=0\right] \cdot occ(\tau) \cdot occ(\gamma)
 $$
 
 Thus,
 
 $$
-\[
-\mathbb{E}[\hat{c_0}] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I[\text{HD}(\tau, \gamma)=0] \cdot occ(\tau) \cdot occ(\gamma) = c_0.
-\]
+\mathbb{E}\left[\hat{c_0}\right] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I\left[\text{HD}(\tau, \gamma)=0\right] \cdot occ(\tau) \cdot occ(\gamma) = c_0
 $$
 
 Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i = 0$.
 
 The above sampling scheme also leads to significant computational savings. 
-In the full profile setting, computing the Hamming distance profile requires evaluating all pairs of $k$-mers, resulting in $O(|M|^2 \cdot k)$ time. 
+In the full profile setting, computing the Hamming distance profile requires evaluating all pairs of $k$-mers, resulting in $O\left(|M|^2 \cdot k\right)$ time. 
 
-In contrast, under the sampling scheme, only a $\theta_1$ fraction of $k$-mers are selected as rows and a $\theta_2$ fraction as columns. As a result, the expected number of pairs evaluated is reduced to $\theta_1 \theta_2 |M|^2$, leading to an expected running time of $O(\theta_1 \theta_2 |M|^2 \cdot k)$. 
+In contrast, under the sampling scheme, only a $\theta_1$ fraction of $k$-mers are selected as rows and a $\theta_2$ fraction as columns. As a result, the expected number of pairs evaluated is reduced to $\theta_1 \theta_2 |M|^2$, leading to an expected running time of $O\left(\theta_1 \theta_2 |M|^2 \cdot k\right)$. 
 
-In addition, the sketches can be constructed in a single pass over the data in $O(|M|)$ time, and require only $O(\theta_1 |M| + \theta_2 |M|)$ space.
+In addition, the sketches can be constructed in a single pass over the data in $O\left(|M|\right)$ time, and require only $O\left(\theta_1 |M| + \theta_2 |M|\right)$ space.
 
 ## Experiments
 
 ### Datasets
 
-To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The _E. coli_ dataset can be found in this repo ([the "test.fna" file in the test folder](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/8a7a9f3858872bf164c11bc47b08701a72bf3c99/test/test.fna)), which can be used to reproduce the experiments seen here. The human genome dataset used is too large a file to uploaded to a GitHub repo, but can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). A naive algorithm for the computation of the Hamming distance profile was used as a baseline to compare to the sketch algorithm.
+To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). A naive algorithm for the computation of the Hamming distance profile was used as a baseline to compare to the sketch algorithm.
