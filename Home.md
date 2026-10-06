@@ -134,6 +134,22 @@ In addition, the sketches can be constructed in a single pass over the data in $
 
 ## Experiments
 
+With a sampling rate of 0.001*0.001, on the human genome:
+
+| k | number of threads | Time |
+-----|------------------|---------------
+| 32 | 64 | 13 minutes, 28.829 seconds |
+| 32 | 32 | 52 minutes, 40.626 seconds |
+| 32 | 128 | 8 minutes, 57.909 seconds |
+| 64 | 64 | 29 minutes, 34.568 seconds |
+| 96 | 1 | 2416 minutes, 24.421 seconds |
+
+With a sampling rate of 0.01*0.01, on the human genome:
+
+| k | number of threads | Time |
+-----|------------------|---------------
+| 32 | 64 | 1639 minutes, 25.468 seconds |
+
 ### Datasets
 
 To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). A naive algorithm for the computation of the Hamming distance profile was used as a baseline to compare to the sketch algorithm.
