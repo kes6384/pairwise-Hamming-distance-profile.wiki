@@ -40,7 +40,7 @@ Intuitively, the XOR operation highlights mismatches between corresponding nucle
 
 **Theorem 1.** _The above algorithm correctly computes the Hamming distance, i.e.,_ $\text{HD}(\tau,\gamma) = \sum_{i=0}^{k-1} y_i$.
 
-_Proof._ Consider the two bits corresponding to the $i$-th nucleotide in $\tau^b$ and $\gamma^b$. The $i$-th nucleotides of $\tau^b$ and $\gamma^b$ are equal if and only if both of the bits are equal. Therefore, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \neq \gamma^b_i$ or $\tau^b_{i+1} \neq \gamma^b_{i+1}$. Thus, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1} = 1$. So, $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1}$ can be used as an indicator, which is equal to one if and only if the $i$-th nucleotides in $\tau$ and $\gamma$ are equivalent. Therefore, summing over all $i$ gives $\sum_{i=0}^{k-1}\left(\left(\tau_i^b \oplus \gamma_i^b\right) || \left(\tau_{i+1}^b \oplus \gamma_{i+1}^b\right)\right) = \text{HD}(\tau, \gamma)$. 
+_Proof._ Consider the two bits corresponding to the $i$-th nucleotide in $\tau^b$ and $\gamma^b$. The $i$-th nucleotides of $\tau^b$ and $\gamma^b$ are equal if and only if both of the bits are equal. Therefore, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \neq \gamma^b_i$ or $\tau^b_{i+1} \neq \gamma^b_{i+1}$. Thus, $\tau_i$ = $\gamma_i$ if and only if $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1} = 1$. So, $\tau^b_i \oplus \gamma^b_i || \tau^b_{i+1} \oplus \gamma^b_{i+1}$ can be used as an indicator, which is equal to one if and only if the $i$-th nucleotides in $\tau$ and $\gamma$ are equivalent. Therefore, summing over all $i$ gives $\sum_{i=0}^{k-1}\left(\left(\tau_i^b \oplus \gamma_i^b\right) || \left(\tau_{i+1}^b \oplus \gamma_{i+1}^b\right)\right) = \text{HD}(\tau, \gamma)$. $\square$ 
 
 ### Estimation of Hamming Distance Profile
 
@@ -95,7 +95,7 @@ $$
 \mathbb{E}\left[\hat{c_i}\right] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I\left[\text{HD}(\tau, \gamma)=i\right] \cdot occ(\tau) \cdot occ(\gamma) = c_i
 $$
 
-Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i > 0$.
+Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i > 0$. $\square$
 
 **Theorem 3.** $\hat{c_i}$ _is an unbiased estimator of_ $c_i$ _when_ $i = 0$.
 
@@ -123,7 +123,7 @@ $$
 \mathbb{E}\left[\hat{c_0}\right] = \frac{1}{2} \cdot \sum_{\tau \in M}\sum_{\gamma \in M} I\left[\text{HD}(\tau, \gamma)=0\right] \cdot occ(\tau) \cdot occ(\gamma) = c_0
 $$
 
-Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i = 0$.
+Therefore, $\hat{c_i}$ is an unbiased estimator of $c_i$ when $i = 0$. $\square$
 
 The above sampling scheme also leads to significant computational savings. 
 In the full profile setting, computing the Hamming distance profile requires evaluating all pairs of $k$-mers, resulting in $O\left(|M|^2 \cdot k\right)$ time. 
