@@ -144,6 +144,8 @@ With a sampling rate of 0.001*0.001, on the human genome:
 | 64 | 64 | 29 minutes, 34.568 seconds |
 | 96 | 1 | 2416 minutes, 24.421 seconds |
 
+![plot of time vs number of threads](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/1e8f759d9f651a5e0addb1932685fe36fe61c0db/test/Time%20to%20Analyze%2032-mers%20in%20300%2C000%2C000%20Base-pair%20Sequence%20with%20Sampling%20Rate%200.001_0.001.png)
+
 With a sampling rate of 0.01*0.01, on the human genome:
 
 | k | number of threads | Time |
