@@ -134,24 +134,43 @@ In addition, the sketches can be constructed in a single pass over the data in $
 
 ## Experiments
 
-With a sampling rate of 0.001*0.001, on the human genome:
+### Datasets
 
-| k | number of threads | Time |
+To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/).
+
+### Results
+
+With one thread, on the first 100,000 base pairs of the E. coli genome (averaged over 10 runs each):
+
+| k | sampling rate ($\theta_1$ , $\theta_2$) | Time(s)|
+|---|-----------------------------------------|--------|
+| 32 | 1 , 1 | 20.493104 |
+| 32 | 0.5 , 0.5 | 8.208504 |
+| 32 | 0.25 , 0.25 | 2.073692 |
+| 64 | 1 , 1 | 31.035684 |
+| 64 | 0.5 , 0.5 | 14.960718 |
+| 64 | 0.25 , 0.25 | 3.613161 |
+| 96 | 1 , 1 | 43.394497 |
+| 96 | 0.5 , 0.5 | 20.854395 |
+| 96 | 0.25 , 0.25 | 5.229843 |
+| 128 | 1 , 1 | 54.977646 |
+| 128 | 0.5 , 0.5 | 26.468137 |
+| 128 | 0.25 , 0.25 | 6.757253 |
+
+With a sampling rate of 0.001*0.001, on the first 2,147,483,657 base pairs of the human genome:
+
+| k | Number of Threads | Time |
 -----|------------------|---------------
-| 32 | 64 | 13 minutes, 28.829 seconds |
 | 32 | 32 | 52 minutes, 40.626 seconds |
+| 32 | 64 | 13 minutes, 28.829 seconds |
 | 32 | 128 | 8 minutes, 57.909 seconds |
 | 64 | 64 | 29 minutes, 34.568 seconds |
 | 96 | 1 | 2416 minutes, 24.421 seconds |
 
 ![plot of time vs number of threads](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/d14aaf66f4810f839541565c67df1d930c9bd0ca/test/Time%20to%20Analyze%2032-mers%20with%20Sampling%20Rate%200.001_0.001.png)
 
-With a sampling rate of 0.01*0.01, on the human genome:
+With a sampling rate of 0.01*0.01, on the first 2,147,483,657 base pairs of the human genome:
 
-| k | number of threads | Time |
+| k | Number of Threads | Time |
 -----|------------------|---------------
 | 32 | 64 | 1639 minutes, 25.468 seconds |
-
-### Datasets
-
-To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). A naive algorithm for the computation of the Hamming distance profile was used as a baseline to compare to the sketch algorithm.
