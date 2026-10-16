@@ -136,7 +136,7 @@ In addition, the sketches can be constructed in a single pass over the data in $
 
 ### Datasets
 
-To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/).
+To test the runtime, memory usage, and accuracy of the algorithms, the _E. coli_ genome and human genome were used. The _E. coli_ genome dataset ASM30325v2 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/). The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/).
 
 ### Results
 
