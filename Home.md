@@ -140,6 +140,8 @@ To test the runtime and memory usage of the tool, an assembled genome of the _E.
 
 ### Results
 
+#### Runtime
+
 With one thread, on the first 100,000 base pairs of the E. coli genome (averaged over 10 runs each):
 
 | k | sampling rate ($\theta_1$ , $\theta_2$) | Time(s)|
@@ -174,3 +176,23 @@ With a sampling rate of 0.01*0.01, on the first 2,147,483,657 base pairs of the 
 | k | Number of Threads | Time |
 -----|------------------|---------------
 | 32 | 64 | 1639 minutes, 25.468 seconds |
+
+#### Memory Usage
+
+#### Accuracy of Sketch Versions
+
+![plot of actual error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/error_boxplot.png)
+
+![plot of relative error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/relative_error_boxplot.png)
+
+![plot of actual error for sampling rate of 0.25*0.25 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.25/error_boxplot.png)
+
+![plot of relative error for sampling rate of 0.25*0.25 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.25/relative_error_boxplot.png)
+
+![plot of actual error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/error_boxplot.png)
+
+![plot of relative error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/relative_error_boxplot.png)
+
+![plot of actual error for sampling rate of 0.01*0.01 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/error_boxplot.png)
+
+![plot of relative error for sampling rate of 0.01*0.01 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.01/relative_error_boxplot.png)
