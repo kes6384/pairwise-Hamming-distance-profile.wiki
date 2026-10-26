@@ -136,15 +136,19 @@ In addition, the sketches can be constructed in a single pass over the data in $
 
 ### Datasets
 
-To test the runtime and memory usage of the tool, an assembled genome of the _E. coli_ 0.1288 strain and the human genome were used. The _E. coli_ genome dataset ASM30325v2 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/). The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/).
+To test the runtime and memory usage of the tool, an assembled genome of the _E. coli_ 0.1288 strain and the human genome were used. The _E. coli_ genome dataset ASM30325v2 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/). It contains only A,C,T, and G characters (no N), and can be considered to not contain regions of high repetition. Thus, the sequence can be read and analyzed by the tool in its entirety, without the need to discard any invalid $k$-mers. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). This assembled genome does contain "N" characters, meaning that there are invalid $k$-mers within it that will be skipped by the tool when analyzing the sequence. It contains regions of high repetition and regions of lower repetition.
 
 ### Results
 
+All experiments conducted on the _E. coli_ genome were run on an Inspiron 7506 2n1 with 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz processor and Windows 11 Pro operating system using Measure-Command. All experiments conducted on the human genome were run on _ and Ubuntu distro 24.04 using the time command. The _E. coli_ experiments can be reproduced using the test.fna file provided in the test folder of the repo (which contains the first 100,023 base pairs of the [ASM30325v2 dataset](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/)), while the human genome experiments can be reproduced using the [T2T-CHM13v2.0 dataset](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/).
+
 #### Runtime
 
-With one thread, on the first 100,000 base pairs of the E. coli genome (averaged over 10 runs each):
+To evaluate the speed of the tool, a variety of runtime measurements were conducted. In all runtime experiments, the seeds used for MurmurHash were held constant at $seed1=42$ and $seed2=24$. Runtime was evaluated under varying input parameters, including two different datasets and different $k$ values, sampling rates, and thread counts.
 
-| k | sampling rate ($\theta_1$ , $\theta_2$) | Time(s)|
+To compare the runtime effects of varying $k$ values and sampling rates, the first 100,000 base pairs of the _E. coli_ genome were analyzed using 1 thread (_Fig. 1_). Times were collected using Measure-Command. For each setting, the same command was measured 10 times. The average of those 10 runs is reported in figure 1.
+
+| $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Time(s)|
 |---|-----------------------------------------|--------|
 | 32 | 1 , 1 | 20.493104 |
 | 32 | 0.5 , 0.5 | 8.208504 |
@@ -159,9 +163,13 @@ With one thread, on the first 100,000 base pairs of the E. coli genome (averaged
 | 128 | 0.5 , 0.5 | 26.468137 |
 | 128 | 0.25 , 0.25 | 6.757253 |
 
+**Fig. 1** Runtime when using one thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Times (seconds) are averaged over 10 runs.
+
+Based on these experiments, when the full profile is generated (sampling rate of 1), the average runtime increases by about 10 seconds each time that $k$ increases by 32. The fastest average runtime was achieved when $k$=32, while the slowest average runtime was observed when $k$=128. Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1$=$\theta_2$=0.5, the average runtime generally decreases by %50-%60 across all tested $k$; however, it always decreases by more than %50.
+
 With a sampling rate of 0.001*0.001, on the first 2,147,483,657 base pairs of the human genome:
 
-| k | Number of Threads | Time |
+| $k$ | Number of Threads | Time |
 -----|------------------|---------------
 | 32 | 32 | 52 minutes, 40.626 seconds |
 | 32 | 64 | 13 minutes, 28.829 seconds |
@@ -169,17 +177,27 @@ With a sampling rate of 0.001*0.001, on the first 2,147,483,657 base pairs of th
 | 64 | 64 | 29 minutes, 34.568 seconds |
 | 96 | 1 | 2416 minutes, 24.421 seconds |
 
+**Fig. 2** Runtime when using different thread counts to compute the full profile of the entire human genome with varying $k$. Times (seconds) are based on one run each.
+
 ![plot of time vs number of threads](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/d14aaf66f4810f839541565c67df1d930c9bd0ca/test/Time%20to%20Analyze%2032-mers%20with%20Sampling%20Rate%200.001_0.001.png)
+
+**Fig. 3**
 
 With a sampling rate of 0.01*0.01, on the first 2,147,483,657 base pairs of the human genome:
 
-| k | Number of Threads | Time |
+| $k$ | Number of Threads | Time |
 -----|------------------|---------------
 | 32 | 64 | 1639 minutes, 25.468 seconds |
+
+**Fig. 4**
 
 #### Memory Usage
 
 #### Accuracy of Sketch Versions
+
+To evaluate the accuracy of the sketches compared to the full profile, the code was modified to run with randomized seeds for MurmurHash. The results of different sampling rates were compared to the ground truth Hamming distance profile of the _E. coli_ dataset. The ground truth was obtained by using the tool to generate the full profile of the _E. coli_ dataset. This ground truth file can be found in the test folder of the repo ([results_fullProfile_10000_32.txt](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/4e54f659923d2bcd14e9883d7fbed5854451dee9/test/results_fullProfile_10000_32.txt)). For all accuracy experiments, a $k$ of 32 and sequence length of 10,000 were used.
+
+To test the accuracy of the sketching option, the code was modified to run with randomized seeds for Murmur Hash.
 
 ![plot of actual error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/error_boxplot.png)
 
