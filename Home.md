@@ -195,22 +195,40 @@ With a sampling rate of 0.01*0.01, on the first 2,147,483,657 base pairs of the 
 
 #### Accuracy of Sketch Versions
 
-To evaluate the accuracy of the sketches compared to the full profile, the code was modified to run with randomized seeds for MurmurHash. The results of different sampling rates were compared to the ground truth Hamming distance profile of the _E. coli_ dataset. The ground truth was obtained by using the tool to generate the full profile of the _E. coli_ dataset. This ground truth file can be found in the test folder of the repo ([results_fullProfile_10000_32.txt](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/4e54f659923d2bcd14e9883d7fbed5854451dee9/test/results_fullProfile_10000_32.txt)). For all accuracy experiments, a $k$ of 32 and sequence length of 10,000 were used.
+To evaluate the accuracy of the sketches compared to the full profile, the code was modified to run with randomized seeds for MurmurHash. The results of different sampling rates were compared to the ground truth Hamming distance profile of the _E. coli_ dataset. The ground truth was obtained by using the tool to generate the full profile of the _E. coli_ dataset. This ground truth file can be found in the test folder of the repo ([results_fullProfile_10000_32.txt](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/4e54f659923d2bcd14e9883d7fbed5854451dee9/test/results_fullProfile_10000_32.txt)). For all accuracy experiments, a $k$ of 32 and sequence length of 10,000 were used. The results were replicated 1,000 times for each setting.
 
-To test the accuracy of the sketching option, the code was modified to run with randomized seeds for Murmur Hash.
+Boxplots were generated based on the actual error and relative error for each sampling rate tested. The plots show the error for the counts of Hamming distance 1, 2, ..., 32. The orange lines indicate the mean error for each Hamming distance count. Open circles represent outliers. The dashed blue line on each plot indicates an error of 0. For each sampling rate ($\theta_1$=$\theta_2$=0.5, 0.25, 0.1, 0.01), two plots were generated; one based on actual error (sketch result - ground truth) and one based on relative error (actual error / ground truth).
 
-![plot of actual error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/error_boxplot.png)
+![plot of actual error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/error_boxplot.png)
 
-![plot of relative error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/relative_error_boxplot.png)
+**Fig.** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.5, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
-![plot of actual error for sampling rate of 0.25*0.25 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.25/error_boxplot.png)
+![plot of relative error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/relative_error_boxplot.png)
 
-![plot of relative error for sampling rate of 0.25*0.25 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.25/relative_error_boxplot.png)
+**Fig.** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.5, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
-![plot of actual error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/error_boxplot.png)
+![plot of actual error for sampling rate of 0.25*0.25 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.25/error_boxplot.png)
 
-![plot of relative error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/relative_error_boxplot.png)
+**Fig.** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.25, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
-![plot of actual error for sampling rate of 0.01*0.01 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/error_boxplot.png)
+![plot of relative error for sampling rate of 0.25*0.25 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.25/relative_error_boxplot.png)
 
-![plot of relative error for sampling rate of 0.01*0.01 with k=32 and sequence length=10,000, over 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.01/relative_error_boxplot.png)
+**Fig.** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.25, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+
+![plot of actual error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/error_boxplot.png)
+
+**Fig.** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.1, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+
+![plot of relative error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/relative_error_boxplot.png)
+
+**Fig.** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.1, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+
+![plot of actual error for sampling rate of 0.01*0.01 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/error_boxplot.png)
+
+**Fig.** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.01, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+
+![plot of relative error for sampling rate of 0.01*0.01 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.01/relative_error_boxplot.png)
+
+**Fig.** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1$=$\theta_2$=0.01, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+
+### Discussion
