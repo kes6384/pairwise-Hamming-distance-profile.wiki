@@ -184,10 +184,6 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 **Fig. 2** Runtime when using different thread counts to compute the full profile of the entire human genome with varying $k$. Times (seconds) are based on one run each.
 
-![plot of time vs number of threads](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/d14aaf66f4810f839541565c67df1d930c9bd0ca/test/Time%20to%20Analyze%2032-mers%20with%20Sampling%20Rate%200.001_0.001.png)
-
-**Fig. 3**
-
 #### Memory Usage
 
 On the _E. coli_ genome, with a length of 100,000 and 1 thread:
