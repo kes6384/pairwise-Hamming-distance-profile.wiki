@@ -182,29 +182,11 @@ With a sampling rate of 0.001*0.001, on the entire human genome:
 96 | 128 | 6 minutes, 36.769 seconds
 128 | 128 | 7 minutes, 25.528 seconds
 
-With a sampling rate of 0.001*0.001, on the first 2,147,483,657 base pairs of the human genome:
-
-| $k$ | Number of Threads | Time |
------|------------------|---------------
-| 32 | 32 | 52 minutes, 40.626 seconds |
-| 32 | 64 | 13 minutes, 28.829 seconds |
-| 32 | 128 | 8 minutes, 57.909 seconds |
-| 64 | 64 | 29 minutes, 34.568 seconds |
-| 96 | 1 | 2416 minutes, 24.421 seconds |
-
 **Fig. 2** Runtime when using different thread counts to compute the full profile of the entire human genome with varying $k$. Times (seconds) are based on one run each.
 
 ![plot of time vs number of threads](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/d14aaf66f4810f839541565c67df1d930c9bd0ca/test/Time%20to%20Analyze%2032-mers%20with%20Sampling%20Rate%200.001_0.001.png)
 
 **Fig. 3**
-
-With a sampling rate of 0.01*0.01, on the first 2,147,483,657 base pairs of the human genome:
-
-| $k$ | Number of Threads | Time |
------|------------------|---------------
-| 32 | 64 | 1639 minutes, 25.468 seconds |
-
-**Fig. 4**
 
 #### Memory Usage
 
