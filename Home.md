@@ -167,7 +167,7 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 Based on these experiments, when the full profile is generated (sampling rate of 1), the average runtime increases by about 10 seconds each time that $k$ increases by 32. The fastest average runtime was achieved when $k$=32, while the slowest average runtime was observed when $k$=128. Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$; however, it always decreases by more than %50.
 
-With a sampling rate of 0.001*0.001, on the entire human genome:
+To compare the runtime effects of varying $k$ values and sampling rates, the first 100,000 base pairs of the _E. coli_ genome were analyzed using 1 thread (_Fig. 1_). Times were collected using Measure-Command. For each setting, the same command was measured 10 times. The average of those 10 runs is reported in figure 1.
 
 | $k | Number of Threads | Time |
 -----|------------------|---------------
