@@ -150,22 +150,37 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 | $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Time(s)|
 |---|-----------------------------------------|--------|
-| 32 | 1 , 1 | 20.493104 |
-| 32 | 0.5 , 0.5 | 8.208504 |
-| 32 | 0.25 , 0.25 | 2.073692 |
-| 64 | 1 , 1 | 31.035684 |
-| 64 | 0.5 , 0.5 | 14.960718 |
-| 64 | 0.25 , 0.25 | 3.613161 |
-| 96 | 1 , 1 | 43.394497 |
-| 96 | 0.5 , 0.5 | 20.854395 |
-| 96 | 0.25 , 0.25 | 5.229843 |
-| 128 | 1 , 1 | 54.977646 |
-| 128 | 0.5 , 0.5 | 26.468137 |
-| 128 | 0.25 , 0.25 | 6.757253 |
+| 32 | 1 , 1 | 17.534870 |
+| 32 | 0.5 , 0.5 | 7.343973 |
+| 32 | 0.25 , 0.25 | 1.878064 |
+| 64 | 1 , 1 | 29.660969 |
+| 64 | 0.5 , 0.5 | 14.362638 |
+| 64 | 0.25 , 0.25 | 3.374909 |
+| 96 | 1 , 1 | 43.167762 |
+| 96 | 0.5 , 0.5 | 19.384731 |
+| 96 | 0.25 , 0.25 | 5.320222 |
+| 128 | 1 , 1 | 52.850883 |
+| 128 | 0.5 , 0.5 | 24.799630 |
+| 128 | 0.25 , 0.25 | 6.133710 |
 
 **Fig. 1** Runtime when using one thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Times (seconds) are averaged over 10 runs.
 
 Based on these experiments, when the full profile is generated (sampling rate of 1), the average runtime increases by about 10 seconds each time that $k$ increases by 32. The fastest average runtime was achieved when $k$=32, while the slowest average runtime was observed when $k$=128. Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$; however, it always decreases by more than %50.
+
+With a sampling rate of 0.001*0.001, on the entire human genome:
+
+| $k | Number of Threads | Time |
+-----|------------------|---------------
+32 | 16 | 25 minutes, 45.059 seconds
+32 | 32 | 12 minutes, 51.918 seconds
+32 | 64 | 7 minutes, 19.320 seconds
+64 | 64 | 8 minutes, 39.292 seconds
+96 | 64 | 10 minutes, 21.064 seconds
+128 | 64 | 11 minutes, 53.469 seconds
+32 | 128 | 5 minutes, 12.799 seconds
+64 | 128 | 5 minutes, 28.516 seconds
+96 | 128 | 6 minutes, 36.769 seconds
+128 | 128 | 7 minutes, 25.528 seconds
 
 With a sampling rate of 0.001*0.001, on the first 2,147,483,657 base pairs of the human genome:
 
@@ -192,6 +207,20 @@ With a sampling rate of 0.01*0.01, on the first 2,147,483,657 base pairs of the 
 **Fig. 4**
 
 #### Memory Usage
+
+On the _E. coli_ genome, with a length of 100,000 and 1 thread:
+
+| $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Memory Usage (MB) |
+|---|-----------------------------------------|--------|
+| 32 | 1 , 1 | 3.84 |
+| 32 | 0.5 , 0.5 | 5.37 |
+| 32 | 0.25 , 0.25 | 3.48 |
+| 64 | 1 , 1 | 3.84 |
+| 64 | 0.5 , 0.5 | 5.36 |
+| 64 | 0.25 , 0.25 | 3.25 |
+| 96 | 1 , 1 | 3.83 |
+| 96 | 0.5 , 0.5 | 5.36 |
+| 96 | 0.25 , 0.25 | 3.64 |
 
 #### Accuracy of Sketch Versions
 
