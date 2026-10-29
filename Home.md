@@ -167,7 +167,7 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 Based on these experiments, when the full profile is generated (sampling rate of 1), the average runtime increases by about 10 seconds each time that $k$ increases by 32. The fastest average runtime was achieved when $k$=32, while the slowest average runtime was observed when $k$=128. Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$; however, it always decreases by more than %50.
 
-To compare the runtime effects of varying $k$ values and sampling rates, the first 100,000 base pairs of the _E. coli_ genome were analyzed using 1 thread (_Fig. 1_). Times were collected using Measure-Command. For each setting, the same command was measured 10 times. The average of those 10 runs is reported in figure 1.
+The tool was also evaluated on the human genome, with different numbers of threads and $k$ values. The entire assembled human genome (3,117,275,501 base pairs) was analyzed with a consistent sampling rate of $\theta_1 = \theta_2 = 0.001$ (_Fig. 2_). Times were collected using the time command. For each setting, the command was only measured once. These times are reported in figure 2.
 
 | $k$ | Number of Threads | Time (s) |
 -----|------------------|---------------
@@ -186,8 +186,6 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 #### Memory Usage
 
-On the _E. coli_ genome, with a length of 100,000 and 1 thread:
-
 | $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Memory Usage (MB) |
 |---|-----------------------------------------|--------|
 | 32 | 1 , 1 | 3.84 |
@@ -199,6 +197,8 @@ On the _E. coli_ genome, with a length of 100,000 and 1 thread:
 | 96 | 1 , 1 | 3.83 |
 | 96 | 0.5 , 0.5 | 5.36 |
 | 96 | 0.25 , 0.25 | 3.64 |
+
+**Fig. 3** Peak memory usage when using 1 thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Results (MB) are averaged over 10 runs.
 
 #### Accuracy of Sketch Versions
 
