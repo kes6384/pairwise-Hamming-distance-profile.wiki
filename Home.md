@@ -169,18 +169,18 @@ Based on these experiments, when the full profile is generated (sampling rate of
 
 To compare the runtime effects of varying $k$ values and sampling rates, the first 100,000 base pairs of the _E. coli_ genome were analyzed using 1 thread (_Fig. 1_). Times were collected using Measure-Command. For each setting, the same command was measured 10 times. The average of those 10 runs is reported in figure 1.
 
-| $k$ | Number of Threads | Time |
+| $k$ | Number of Threads | Time (s) |
 -----|------------------|---------------
-32 | 16 | 25 minutes, 45.059 seconds
-32 | 32 | 12 minutes, 51.918 seconds
-32 | 64 | 7 minutes, 19.320 seconds
-64 | 64 | 8 minutes, 39.292 seconds
-96 | 64 | 10 minutes, 21.064 seconds
-128 | 64 | 11 minutes, 53.469 seconds
-32 | 128 | 5 minutes, 12.799 seconds
-64 | 128 | 5 minutes, 28.516 seconds
-96 | 128 | 6 minutes, 36.769 seconds
-128 | 128 | 7 minutes, 25.528 seconds
+32 | 16 | 1,545.059
+32 | 32 | 771.918
+32 | 64 | 439.32
+64 | 64 | 519.292
+96 | 64 | 621.064
+128 | 64 | 713.469
+32 | 128 | 312.799
+64 | 128 | 328.516
+96 | 128 | 396.769
+128 | 128 | 445.528
 
 **Fig. 2** Runtime when using different thread counts to compute the full profile of the entire human genome with varying $k$. Times (seconds) are based on one run each.
 
