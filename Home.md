@@ -151,15 +151,19 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 | $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Time(s)|
 |---|-----------------------------------------|--------|
 | 32 | 1 , 1 | 17.534870 |
+| 32 | 0.999 , 0.999 | |
 | 32 | 0.5 , 0.5 | 7.343973 |
 | 32 | 0.25 , 0.25 | 1.878064 |
 | 64 | 1 , 1 | 29.660969 |
+| 64 | 0.999 , 0.999 | |
 | 64 | 0.5 , 0.5 | 14.362638 |
 | 64 | 0.25 , 0.25 | 3.374909 |
 | 96 | 1 , 1 | 43.167762 |
+| 96 | 0.999 , 0.999 | |
 | 96 | 0.5 , 0.5 | 19.384731 |
 | 96 | 0.25 , 0.25 | 5.320222 |
 | 128 | 1 , 1 | 52.850883 |
+| 128 | 0.999 , 0.999 | |
 | 128 | 0.5 , 0.5 | 24.799630 |
 | 128 | 0.25 , 0.25 | 6.133710 |
 
@@ -182,23 +186,45 @@ The tool was also evaluated on the human genome, with different numbers of threa
 96 | 128 | 396.769
 128 | 128 | 445.528
 
-**Fig. 2** Runtime when using different thread counts to compute the full profile of the entire human genome with varying $k$. Times (seconds) are based on one run each.
+**Fig. 2** Runtime when using different thread counts to analyze a sketch of the entire human genome at a sampling rate of 0.001 with varying $k$.
 
 #### Memory Usage
 
 | $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Memory Usage (MB) |
 |---|-----------------------------------------|--------|
 | 32 | 1 , 1 | 3.84 |
+| 32 | 0.999 , 0.999 | 6.9 |
 | 32 | 0.5 , 0.5 | 5.37 |
 | 32 | 0.25 , 0.25 | 3.48 |
 | 64 | 1 , 1 | 3.84 |
+| 64 | 0.999 , 0.999 | 6.88 |
 | 64 | 0.5 , 0.5 | 5.36 |
 | 64 | 0.25 , 0.25 | 3.25 |
 | 96 | 1 , 1 | 3.83 |
+| 96 | 0.999 , 0.999 | 6.88 |
 | 96 | 0.5 , 0.5 | 5.36 |
 | 96 | 0.25 , 0.25 | 3.64 |
+| 128 | 1 , 1 | 3.83 |
+| 128 | 0.999 , 0.999 | 6.86 |
+| 128 | 0.5 , 0.5 | 5.37 |
+| 128 | 0.25 , 0.25 | 2.88 |
 
 **Fig. 3** Peak memory usage when using 1 thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Results (MB) are averaged over 10 runs.
+
+| $k$ | Number of Threads | Memory Usage (kb) |
+-----|------------------|---------------
+32 | 16 | 6076416
+32 | 32 | 6082560
+32 | 64 | 6082560
+64 | 64 | 6082560
+96 | 64 |
+128 | 64 |
+32 | 128 |
+64 | 128 |
+96 | 128 |
+128 | 128 |
+
+**Fig. 4** Peak memory usage when using a sampling rate of 0.001 to analyze the entire human genome with varying $k$ and thread counts.
 
 #### Accuracy of Sketch Versions
 
