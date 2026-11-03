@@ -136,7 +136,7 @@ In addition, the sketches can be constructed in a single pass over the data in $
 
 ### Datasets
 
-To test the runtime and memory usage of the tool, an assembled genome of the _E. coli_ 0.1288 strain and the human genome were used. The _E. coli_ genome dataset ASM30325v2 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/). It contains only A,C,T, and G characters (no N), and can be considered to not contain regions of high repetition. Thus, the sequence can be read and analyzed by the tool in its entirety, without the need to discard any invalid $k$-mers. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). This assembled genome does contain "N" characters, meaning that there are invalid $k$-mers within it that will be skipped by the tool when analyzing the sequence. It contains regions of high repetition and regions of lower repetition.
+To test the runtime and memory usage of the tool, an assembled genome of the _E. coli_ 0.1288 strain and the human genome were used. The _E. coli_ genome dataset ASM30325v2 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000303255.2/). It contains only A,C,T, and G characters (no N), and can be considered to not contain regions of high repetition. Thus, the sequence can be read and analyzed by the tool in its entirety, without the need to discard any invalid $k$-mers. Only the first 100,023 base pairs of the sequence were used for tests. The human genome dataset T2T-CHM13v2.0 can be found and downloaded from the NIH here: [https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_009914755.1/). This assembled genome is 3,117,275,501 base pairs long, but does contain "N" characters, meaning that there are invalid $k$-mers within it that will be skipped by the tool when analyzing the sequence. It contains regions of high repetition and regions of lower repetition.
 
 ### Results
 
@@ -150,26 +150,26 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 | $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Time(s)|
 |---|-----------------------------------------|--------|
-| 32 | 1 , 1 | 17.534870 |
+| 32 | 1.0 , 1.0 | 17.534870 |
 | 32 | 0.999 , 0.999 | 31.563564 |
 | 32 | 0.5 , 0.5 | 7.343973 |
 | 32 | 0.25 , 0.25 | 1.878064 |
-| 64 | 1 , 1 | 29.660969 |
+| 64 | 1.0 , 1.0 | 29.660969 |
 | 64 | 0.999 , 0.999 | 53.058922 |
 | 64 | 0.5 , 0.5 | 14.362638 |
 | 64 | 0.25 , 0.25 | 3.374909 |
-| 96 | 1 , 1 | 43.167762 |
+| 96 | 1.0 , 1.0 | 43.167762 |
 | 96 | 0.999 , 0.999 | 78.252603 |
 | 96 | 0.5 , 0.5 | 19.384731 |
 | 96 | 0.25 , 0.25 | 5.320222 |
-| 128 | 1 , 1 | 52.850883 |
+| 128 | 1.0 , 1.0 | 52.850883 |
 | 128 | 0.999 , 0.999 | 100.362462 |
 | 128 | 0.5 , 0.5 | 24.799630 |
 | 128 | 0.25 , 0.25 | 6.133710 |
 
 **Fig. 1** Runtime when using one thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Times (seconds) are averaged over 10 runs.
 
-Based on these experiments, when the full profile is generated (sampling rate of 1), the average runtime increases by about 10 seconds each time that $k$ increases by 32. The fastest average runtime was achieved when $k$=32, while the slowest average runtime was observed when $k$=128. Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$; however, it always decreases by more than %50.
+Based on these experiments, when the full profile is generated (sampling rate of 1), the average runtime increases by about 10 seconds each time that $k$ increases by 32. The fastest average runtime of 1.878064 was achieved when $k = 32$, while the slowest average runtime of 100.362462 was observed when $k = 128$. Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$. However, the reduced runtimes do not always reflect the same percentage reduction as the reduction in sampling rate. For example, when $k = 32$, a reduction in sampling rate from $\theta_1 = \theta_2 = 1$ (thus an overall rate of 1.0) to a rate of $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) results in a ~58% reduction in average runtime, despite a 75% reduction in overall sampling rate. However, when sampling rate is reduced from $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) to $\theta_1 = \theta_2 = 0.25$ (an overall rate of 0.0625), then reduction in average runtime is ~74%, which reflects the 75% reduction in overall sampling rate as expected. A discrepancy between the sketch method and the full profile method is especially clear when the rate is changed from $\theta_1 = \theta_2 = 1$ to $\theta_1 = \theta_2 = 0.999$ (a decrease in overall sampling rate of 0.1%). For all $k$, the average runtime was observed to increase by at least 80% in these instances, with the largest increase being ~90%, which occurs when $k = 128$.
 
 The tool was also evaluated on the human genome, with different numbers of threads and $k$ values. The entire assembled human genome (3,117,275,501 base pairs) was analyzed with a consistent sampling rate of $\theta_1 = \theta_2 = 0.001$ (_Fig. 2_). Times were collected using the time command. For each setting, the command was only measured once. These times are reported in figure 2.
 
@@ -188,23 +188,25 @@ The tool was also evaluated on the human genome, with different numbers of threa
 
 **Fig. 2** Runtime when using different thread counts to analyze a sketch of the entire human genome at a sampling rate of 0.001 with varying $k$.
 
+For all $k$, increasing the number of threads decreased the runtime.
+
 #### Memory Usage
 
 | $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Memory Usage (MB) |
 |---|-----------------------------------------|--------|
-| 32 | 1 , 1 | 3.84 |
+| 32 | 1.0 , 1.0 | 3.84 |
 | 32 | 0.999 , 0.999 | 6.9 |
 | 32 | 0.5 , 0.5 | 5.37 |
 | 32 | 0.25 , 0.25 | 3.48 |
-| 64 | 1 , 1 | 3.84 |
+| 64 | 1.0 , 1.0 | 3.84 |
 | 64 | 0.999 , 0.999 | 6.88 |
 | 64 | 0.5 , 0.5 | 5.36 |
 | 64 | 0.25 , 0.25 | 3.25 |
-| 96 | 1 , 1 | 3.83 |
+| 96 | 1.0 , 1.0 | 3.83 |
 | 96 | 0.999 , 0.999 | 6.88 |
 | 96 | 0.5 , 0.5 | 5.36 |
 | 96 | 0.25 , 0.25 | 3.64 |
-| 128 | 1 , 1 | 3.83 |
+| 128 | 1.0 , 1.0 | 3.83 |
 | 128 | 0.999 , 0.999 | 6.86 |
 | 128 | 0.5 , 0.5 | 5.37 |
 | 128 | 0.25 , 0.25 | 2.88 |
@@ -217,14 +219,16 @@ The tool was also evaluated on the human genome, with different numbers of threa
 32 | 32 | 6082560
 32 | 64 | 6082560
 64 | 64 | 6082560
-96 | 64 |
-128 | 64 |
-32 | 128 |
-64 | 128 |
-96 | 128 |
-128 | 128 |
+96 | 64 | 6082560
+128 | 64 | 6082560
+32 | 128 | 6082560
+64 | 128 | 6082560
+96 | 128 | 6070272
+128 | 128 | 6082560
 
 **Fig. 4** Peak memory usage when using a sampling rate of 0.001 to analyze the entire human genome with varying $k$ and thread counts.
+
+Thread count and $k$ both appear to have very little effect on memory usage.
 
 #### Accuracy of Sketch Versions
 
