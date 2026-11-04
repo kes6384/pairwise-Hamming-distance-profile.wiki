@@ -188,9 +188,13 @@ The tool was also evaluated on the human genome, with different numbers of threa
 
 **Fig. 2** Runtime when using different thread counts to analyze a sketch of the entire human genome at a sampling rate of 0.001 with varying $k$.
 
-For all $k$, increasing the number of threads decreased the runtime.
+For all $k$, increasing the number of threads decreased the runtime. However, the degree to which increasing the number of threads decreased the runtime varied depending on $k$.
 
 #### Memory Usage
+
+Memory efficiency of the tool was evaluated by looking at peak memory usage under different parameters. In all memory experiments, the seeds used for MurmurHash were held constant at $seed1=42$ and $seed2=24$.
+
+To compare the memory usage of the tool under different sampling rates and $k$ values, the first 100,000 base pairs of the _E. coli_ genome were analyzed using 1 thread (_Fig. 3_). Measurements were collected using Windows Task Manager. For each setting, the same command was measured 10 times. The average of those 10 runs is reported in figure 3.
 
 | $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Memory Usage (MB) |
 |---|-----------------------------------------|--------|
