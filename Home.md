@@ -183,11 +183,11 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 Based on these experiments, when the full profile is generated ($\theta_1 = \theta_2 = 1.0$), the average runtime increases each time that $k$ increases by 32 (_Fig. 2_). The increase appears to be close to 10 seconds each time. The fastest average runtime of 1.878064 is achieved when $k = 32$, while the slowest average runtime of 100.362462 is observed when $k = 128$ (_Fig. 1_). 
 
-Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$ (_Fig. 1_). However, the reduced runtimes do not always reflect the same percentage reduction as the reduction in sampling rate. For example, when $k = 32$, a reduction in sampling rate from $\theta_1 = \theta_2 = 1$ (thus an overall rate of 1.0) to a rate of $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) results in a ~58% reduction in average runtime, despite a 75% reduction in overall sampling rate. However, when sampling rate is reduced from $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) to $\theta_1 = \theta_2 = 0.25$ (an overall rate of 0.0625), the reduction in average runtime is ~74%, which reflects the 75% reduction in overall sampling rate (_Fig. 3_). A discrepancy between the sketch method and the full profile method is especially clear when the rate is changed from $\theta_1 = \theta_2 = 1$ to $\theta_1 = \theta_2 = 0.999$ (a decrease in overall sampling rate of 0.1%). For all $k$, the average runtime was observed to increase by at least 80% in these instances, with the largest increase being ~90%, which occurs when $k = 128$ (_Fig. 1_).
+Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$ (_Fig. 1_). However, the reduced runtimes do not always reflect the same percentage reduction as the reduction in sampling rate. For example, when $k = 32$, a reduction in sampling rate from $\theta_1 = \theta_2 = 1$ (thus an overall rate of 1.0) to a rate of $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) results in a ~58% reduction in average runtime, despite a 75% reduction in overall sampling rate (_Fig. 3_). However, when sampling rate is reduced from $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) to $\theta_1 = \theta_2 = 0.25$ (an overall rate of 0.0625), the reduction in average runtime is ~74%, which reflects the 75% reduction in overall sampling rate. A discrepancy between the sketch method and the full profile method is especially clear when the rate is changed from $\theta_1 = \theta_2 = 1$ to $\theta_1 = \theta_2 = 0.999$ (a decrease in overall sampling rate of 0.1%). For all $k$, the average runtime was observed to increase by at least 80% in these instances, with the largest increase being ~90%, which occurs when $k = 128$ (_Fig. 1_).
 
 Increasing the number of threads is observed to decrease the average runtime. However, the increase in thread count does not appear to be reflected exactly in the rate at which average runtime decreases. For example, when the thread count is doubled from 1 to 2, the runtime decreases by only ~32%. Further, when the thread count is doubled from 2 to 4, average runtime decreases by ~37% (_Fig 4_).
 
-The tool was also evaluated on the human genome, with different numbers of threads and $k$ values. The entire assembled human genome (3,117,275,501 base pairs) was analyzed with a consistent sampling rate of $\theta_1 = \theta_2 = 0.001$ (_Fig. 5_). Times were collected using the time command. For each setting, the command was measured 3 times. These average of those 3 runs are reported in figure 5.
+The tool was also evaluated on the human genome, with different numbers of threads and $k$ values. The entire assembled human genome (3,117,275,501 base pairs) was analyzed with a consistent sampling rate of $\theta_1 = \theta_2 = 0.001$ (_Fig. 5_). Times were collected as the elapsed time reported by /usr/bin/time -v. For each setting, the command was measured 3 times. These average of those 3 runs are reported in figure 5.
 
 | $k$ | Number of Threads | Time (s) |
 -----|------------------|---------------
@@ -212,7 +212,7 @@ The tool was also evaluated on the human genome, with different numbers of threa
 
 **Fig. 7** Comparison of runtime when using 64 threads to analyze the entire human genome at a sampling rate of 0.001*0.001 with different $k$. Times (seconds) are averaged over 3 runs.
 
-For all $k$, increasing the number of threads decreased the average runtime. However, the degree to which increasing the number of threads decreases the runtime varies depending on $k$ (_Fig 5_). Additionally, the average runtime does not always decrease at the same rate at which the number of threads decreases. For example, when $k = 32$, doubling the thread count from 32 to 64 results in a ~48% decrease in average runtime, which _does_ closely reflect the increase in thread count. However, doubling the thread count further from 64 to 128 results in only a ~32% reduction in average runtime (_Fig. 6_).
+For all $k$, increasing the number of threads decreased the average runtime. However, the degree to which increasing the number of threads decreases the runtime varies depending on $k$ (_Fig 5_). Additionally, the average runtime does not always decrease at the same rate at which the number of threads decreases. For example, when $k = 32$, doubling the thread count from 32 to 64 results in a ~48% decrease in average runtime, which _does_ closely reflect the increase in thread count (_Fig. 6_). However, doubling the thread count further from 64 to 128 results in only a ~32% reduction in average runtime.
 
 When the thread count is held constant, the average runtime is observed to increase almost linearly (at a rate of 16-18%) every time that $k$ increases by 32 (_Fig 7_). Each increase in $k$ by 32 results in close to a 100 second increase in average runtime. However, compared to when the sequence length is just 100,000 (_Fig. 2_) as opposed to over 3 billion, the average runtime increases at a lower rate (_Fig 7_). For example, doubling $k$ from 32 to 64 results in only an ~18% increase in runtime compared to ~69% when only 100,000 base pairs of the _E. coli_ genome are analyzed.
 
@@ -222,7 +222,7 @@ Memory efficiency of the tool was evaluated by looking at peak memory usage unde
 
 To compare the memory usage of the tool under different sampling rates and $k$ values, the first 100,000 base pairs of the _E. coli_ genome were analyzed using 1 thread (_Fig. 8_). Measurements were collected using Windows Task Manager. For each setting, the same command was measured 10 times. The average of those 10 runs is reported in figure 8.
 
-| $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Memory Usage (MB) |
+| $k$ | sampling rate ($\theta_1$ , $\theta_2$) | Peak Memory Usage (MB) |
 |---|-----------------------------------------|--------|
 | 32 | 1.0 , 1.0 | 3.84 |
 | 32 | 0.999 , 0.999 | 6.9 |
@@ -245,9 +245,15 @@ To compare the memory usage of the tool under different sampling rates and $k$ v
 
 ![Graph showing peak memory usage when analyzing 32-mers from a 100,000 base pair sequence with 1 thread and varying sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/5dcfdb1b9ae78e44a1c5e34b729748bd8279eb1b/test/resultGraphs/Peak%20Memory%20Usage%20Analyzing%2032-mers%20from%20100%2C000%20Base%20Pairs%20with%201%20Thread%20at%20Different%20Sampling%20Rates.png)
 
-**Fig. 9** Comparison of peak memory usage when using 1 thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at different sampling rates. Memory usage (MB) measurements are averaged over 10 runs.
+**Fig. 9** Comparison of peak memory usage when using 1 thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at different sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Memory usage (MB) measurements are averaged over 10 runs.
 
-| $k$ | Number of Threads | Memory Usage (MB) |
+$k$ value is observed to have very little effect on the peak memory usage of the tool. For all $k$, when $\theta_1 = \theta_2 = 1.0$, the average peak memory usage is always either 3.84 or 3.83 MB (_Fig. 8_). A similar trend can be observed for $\theta_1 = \theta_2 = 0.5$ and $\theta_1 = \theta_2 = 0.999$. The only sampling rate tested for which this trend does not hold is $\theta_1 = \theta_2 = 0.25$. When $\theta_1 = \theta_2 = 0.25$, the average peak memory usage varies from 2.88 to 3.64 MB, depending on the value of $k$. However, whether the average peak memory usage is larger or smaller does not seem to follow any concrete pattern related to $k$. For example, when $k = 32$ and $\theta_1 = \theta_2 = 0.25$, the average peak memory usage is 3.48 MB. When $k = 64$, it decreases to 3.25 MB. However, when $k = 96$, it again increases to 3.64 MB, and further increasing $k$ to 128 results in the smallest average peak memory usage recorded (2.88 MB).
+
+Changing the sampling rate has an effect on the average peak memory usage. Initially, decreasing the sampling rate from $\theta_1 = \theta_2 = 1.0$ to $\theta_1 = \theta_2 = 0.999$ or $\theta_1 = \theta_2 = 0.5$ results in an increase in average peak memory usage (by ~80% and ~40% respectively when $k = 32$) (_Fig. 9_). However, when sampling rate is further decreased to $\theta_1 = \theta_2 = 0.25$, the averages are reduced by ~9% compared to when $\theta_1 = \theta_2 = 1.0$. Further, once sampling rate is less than $\theta_1 = \theta_2 = 1.0$, decreasing the sampling rate (i.e. from 0.999 to 0.5 and from 0.5 to 0.25) always results in a smaller average peak memory usage. However, this decrease does not perfectly reflect the rate at which the sampling rate is decreased. For example, when $k = 32$, decreasing the sampling rate by %50 from $\theta_1 = \theta_2 = 0.5$ to $\theta_1 = \theta_2 = 0.25$ results in only a 35% reduction in average peak memory usage.
+
+The peak memory usage of the tool was also evaluated using the entire human genome. Varying thread counts and $k$ values were tested with a consistent sampling rate of $\theta_1 = \theta_2 = 0.001$. Measurements were collected as the maximum resident set size reported by /usr/bin/time -v and then converted from kb to MB. Each setting was run 3 times. The averages of the results from these 3 runs are reported in figure 10.
+
+| $k$ | Number of Threads | Peak Memory Usage (MB) |
 -----|------------------|---------------
 32 | 16 | 760.064
 32 | 32 | 760.32
@@ -262,7 +268,7 @@ To compare the memory usage of the tool under different sampling rates and $k$ v
 
 **Fig. 10** Peak memory usage when using a sampling rate of 0.001 to analyze the entire human genome with varying $k$ and thread counts. Results (MB) are averaged over 3 runs.
 
-Thread count and $k$ both appear to have very little effect on memory usage.
+Both thread count and $k$ appear to have very little effect on memory usage (_Fig 10_). The average peak memory usage is consistently 760.32 MB for almost all combinations of $k$ and thread number evaluated. Small discrepancies are observed when $k = 32$ and thread number is 16 and when $k = 96$ and thread number is 128. The similarity of average peak memory usage between different $k$ matches with what was observed for the first 100,000 base pairs of the _E. coli_ genome (_Fig 8_).
 
 #### Accuracy of Sketch Versions
 
