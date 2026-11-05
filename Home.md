@@ -171,22 +171,22 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 Based on these experiments, when the full profile is generated (sampling rate of 1), the average runtime increases by about 10 seconds each time that $k$ increases by 32. The fastest average runtime of 1.878064 was achieved when $k = 32$, while the slowest average runtime of 100.362462 was observed when $k = 128$. Additionally, increasing the sampling rate results in reduced average runtimes. Specifically, when the sampling rate is $\theta_1 = \theta_2 = 0.5$, the average runtime generally decreases by %50-%60 across all tested $k$. However, the reduced runtimes do not always reflect the same percentage reduction as the reduction in sampling rate. For example, when $k = 32$, a reduction in sampling rate from $\theta_1 = \theta_2 = 1$ (thus an overall rate of 1.0) to a rate of $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) results in a ~58% reduction in average runtime, despite a 75% reduction in overall sampling rate. However, when sampling rate is reduced from $\theta_1 = \theta_2 = 0.5$ (an overall rate of 0.25) to $\theta_1 = \theta_2 = 0.25$ (an overall rate of 0.0625), then reduction in average runtime is ~74%, which reflects the 75% reduction in overall sampling rate as expected. A discrepancy between the sketch method and the full profile method is especially clear when the rate is changed from $\theta_1 = \theta_2 = 1$ to $\theta_1 = \theta_2 = 0.999$ (a decrease in overall sampling rate of 0.1%). For all $k$, the average runtime was observed to increase by at least 80% in these instances, with the largest increase being ~90%, which occurs when $k = 128$.
 
-The tool was also evaluated on the human genome, with different numbers of threads and $k$ values. The entire assembled human genome (3,117,275,501 base pairs) was analyzed with a consistent sampling rate of $\theta_1 = \theta_2 = 0.001$ (_Fig. 2_). Times were collected using the time command. For each setting, the command was only measured once. These times are reported in figure 2.
+The tool was also evaluated on the human genome, with different numbers of threads and $k$ values. The entire assembled human genome (3,117,275,501 base pairs) was analyzed with a consistent sampling rate of $\theta_1 = \theta_2 = 0.001$ (_Fig. 2_). Times were collected using the time command. For each setting, the command was measured 3 times. These average of those 3 runs are reported in figure 2.
 
 | $k$ | Number of Threads | Time (s) |
 -----|------------------|---------------
-32 | 16 | 1,545.059
-32 | 32 | 771.918
-32 | 64 | 439.32
-64 | 64 | 519.292
-96 | 64 | 621.064
-128 | 64 | 713.469
+32 | 16 | 1,599.87
+32 | 32 | 848.4726667
+32 | 64 | 442.9266667
+64 | 64 | 520.724
+96 | 64 | 616.038
+128 | 64 | 713.903
 32 | 128 | 312.799
 64 | 128 | 328.516
 96 | 128 | 396.769
 128 | 128 | 445.528
 
-**Fig. 2** Runtime when using different thread counts to analyze a sketch of the entire human genome at a sampling rate of 0.001 with varying $k$.
+**Fig. 2** Runtime when using different thread counts to analyze a sketch of the entire human genome at a sampling rate of 0.001 with varying $k$. Times (seconds) are averaged over 3 runs.
 
 For all $k$, increasing the number of threads decreased the runtime. However, the degree to which increasing the number of threads decreased the runtime varied depending on $k$.
 
@@ -219,7 +219,7 @@ To compare the memory usage of the tool under different sampling rates and $k$ v
 
 | $k$ | Number of Threads | Memory Usage (kb) |
 -----|------------------|---------------
-32 | 16 | 6076416
+32 | 16 | 6080512
 32 | 32 | 6082560
 32 | 64 | 6082560
 64 | 64 | 6082560
@@ -230,7 +230,7 @@ To compare the memory usage of the tool under different sampling rates and $k$ v
 96 | 128 | 6070272
 128 | 128 | 6082560
 
-**Fig. 4** Peak memory usage when using a sampling rate of 0.001 to analyze the entire human genome with varying $k$ and thread counts.
+**Fig. 4** Peak memory usage when using a sampling rate of 0.001 to analyze the entire human genome with varying $k$ and thread counts. Results (kb) are averaged over 3 runs.
 
 Thread count and $k$ both appear to have very little effect on memory usage.
 
@@ -242,18 +242,18 @@ Boxplots were generated based on the actual error and relative error for each sa
 
 ![plot of actual error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.5/error_boxplot.png)
 
-**Fig.** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.5$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+**Fig. 5** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.5$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
 ![plot of relative error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/1f925da5700099f6f966e7f5469b22aa6fea43c6/test/errorFigures/0.5/relative_error_boxplot.png)
 
-**Fig.** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.5$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+**Fig. 6** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.5$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
 ![plot of actual error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/335d952e2fcd14ae3da407187069f916d887501e/test/errorFigures/0.1/error_boxplot.png)
 
-**Fig.** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.1$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+**Fig. 7** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.1$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
 ![plot of relative error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/1f925da5700099f6f966e7f5469b22aa6fea43c6/test/errorFigures/0.1/relative_error_boxplot.png)
 
-**Fig.** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.1$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
+**Fig. 8** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.1$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
 ### Discussion
