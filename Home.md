@@ -280,7 +280,8 @@ Boxplots were generated based on the actual error and relative error for each sa
 
 **Fig. 11** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.5$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
-![plot of relative error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/652c292650bdbd5b406792e707bcc5dccb2341ee/test/errorFigures/0.5/relative_error_boxplot.png)
+![plot of relative error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, across 1,000 replications, when HD is less than 12](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/588558483a14c38c64d3dabdc355b7b41390d93f/test/errorFigures/0.5/relative_error_boxplot1.png)
+![plot of relative error for sampling rate of 0.5*0.5 with k=32 and sequence length=10,000, across 1,000 replications, when HD is at least 12](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/588558483a14c38c64d3dabdc355b7b41390d93f/test/errorFigures/0.5/relative_error_boxplot2.png)
 
 **Fig. 12** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.5$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
@@ -288,7 +289,8 @@ Boxplots were generated based on the actual error and relative error for each sa
 
 **Fig. 13** Actual error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.1$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
-![plot of relative error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, across 1,000 replications](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/652c292650bdbd5b406792e707bcc5dccb2341ee/test/errorFigures/0.1/relative_error_boxplot.png)
+![plot of relative error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, across 1,000 replications, when HD is less than 12](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/588558483a14c38c64d3dabdc355b7b41390d93f/test/errorFigures/0.1/relative_error_boxplot1.png)
+![plot of relative error for sampling rate of 0.1*0.1 with k=32 and sequence length=10,000, across 1,000 replications, when HD is at least 12](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/588558483a14c38c64d3dabdc355b7b41390d93f/test/errorFigures/0.1/relative_error_boxplot2.png)
 
 **Fig. 14** Relative error compared to ground truth, across 1,000 replications with a sampling rate of $\theta_1 = \theta_2 = 0.1$, $k=32$, and a sequence length of 10,000 base pairs. Orange lines indicate the mean. Open circles represent outliers.
 
