@@ -243,7 +243,7 @@ To compare the memory usage of the tool under different sampling rates and $k$ v
 
 **Fig. 8** Peak memory usage when using 1 thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Results (MB) are averaged over 10 runs.
 
-![Graph showing peak memory usage when analyzing 32-mers from a 100,000 base pair sequence with 1 thread and varying sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/6e9f6dcd639313d89a8e7f06ea2f778e1036bc5b/test/resultGraphs/Average%20Peak%20Memory%20Usage%20to%20Analyze%2032-mers%20from%20%20100%2C000%20Base%20Pairs%20at%20Different%20Sampling%20Rates.png)
+![Graph showing peak memory usage when analyzing 32-mers from a 100,000 base pair sequence with 1 thread and varying sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/ffbd23f8410dcf499605afb519b0cda5b84efa46/test/resultGraphs/Average%20Peak%20Memory%20Usage%20to%20Analyze%2032-mers%20from%20%20100%2C000%20Base%20Pairs%20at%20Different%20Sampling%20Rates.png)
 
 **Fig. 9** Comparison of peak memory usage when using 1 thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at different sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Memory usage (MB) measurements are averaged over 10 runs. Black bars indicate standard deviation.
 
