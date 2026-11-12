@@ -171,15 +171,15 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 ![Graph showing the time to compute the full profile of 100,000 base pairs with varying k-values](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/6e9f6dcd639313d89a8e7f06ea2f778e1036bc5b/test/resultGraphs/kValues_fullProfile.png)
 
-**Fig. 2** Comparison of runtime when using one thread to compute the full profile of the first 100,000 base pairs of the _E. coli_ genome with varying $k$. Times (seconds) are averaged over 10 runs.
+**Fig. 2** Comparison of runtime when using one thread to compute the full profile of the first 100,000 base pairs of the _E. coli_ genome with varying $k$. Times (seconds) are averaged over 10 runs. Black bars indicate standard deviation.
 
 ![Graph showing the time to analyze 32-mers from a 100,000 base pair sequence at different sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/aac3e6575f0949a414fe9e067259d933bc3ab2c1/test/resultGraphs/samplingRate_32.png)
 
-**Fig. 3** Comparison of runtime when using one thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at varying sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Times (seconds) are averaged over 10 runs.
+**Fig. 3** Comparison of runtime when using one thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at varying sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Times (seconds) are averaged over 10 runs. Black bars indicate standard deviation.
 
 ![Graph showing the time to analyze the full profile of a 100,000 base pair sequence with different numbers of threads and k of 32](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/6e9f6dcd639313d89a8e7f06ea2f778e1036bc5b/test/resultGraphs/threadCounts.png)
 
-**Fig. 4** Comparison of runtime to compute the full profile of 32-mers from the first 100,000 base pairs of the _E. coli_ genome with different numbers of threads. Times (seconds) are averaged over 10 runs.
+**Fig. 4** Comparison of runtime to compute the full profile of 32-mers from the first 100,000 base pairs of the _E. coli_ genome with different numbers of threads. Times (seconds) are averaged over 10 runs. Black bars indicate standard deviation.
 
 Based on these experiments, when the full profile is generated ($\theta_1 = \theta_2 = 1.0$), the average runtime increases each time that $k$ increases by 32 (_Fig. 2_). The increase appears to be close to 10 seconds each time. The fastest average runtime of 1.878064 is achieved when $k = 32$, while the slowest average runtime of 100.362462 is observed when $k = 128$ (_Fig. 1_). 
 
@@ -206,11 +206,11 @@ The tool was also evaluated on the human genome, with different numbers of threa
 
 ![Graph showing the time to analyze 32-mers from the entire human genome at a sampling rate of 0.001*0.001 with varying thread numbers](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/5dcfdb1b9ae78e44a1c5e34b729748bd8279eb1b/test/resultGraphs/Time%20to%20Analyze%2032-mers%20from%20Human%20Genome%20at%20Sampling%20Rate%20of%200.001_0.001%2C%20with%20Different%20Number%20Threads.png)
 
-**Fig. 6** Comparison of runtime when using different numbers of threads to analyze 32-mers from the entire human genome at a sampling rate of 0.001*0.001. Times (seconds) are averaged over 3 runs.
+**Fig. 6** Comparison of runtime when using different numbers of threads to analyze 32-mers from the entire human genome at a sampling rate of 0.001*0.001. Times (seconds) are averaged over 3 runs. Black bars indicate standard deviation.
 
 ![Graph showing the time to analyze the entire human genome with 64 threads at a sampling rate of 0.001*0.001 and varying k](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/5dcfdb1b9ae78e44a1c5e34b729748bd8279eb1b/test/resultGraphs/Time%20to%20Analyze%20Human%20Genome%20with%2064%20Threads%20at%20a%20Sampling%20Rate%20of%200.001_0.001%2C%20with%20Different%20k.png)
 
-**Fig. 7** Comparison of runtime when using 64 threads to analyze the entire human genome at a sampling rate of 0.001*0.001 with different $k$. Times (seconds) are averaged over 3 runs.
+**Fig. 7** Comparison of runtime when using 64 threads to analyze the entire human genome at a sampling rate of 0.001*0.001 with different $k$. Times (seconds) are averaged over 3 runs. Black bars indicate standard deviation.
 
 For all $k$, increasing the number of threads decreased the average runtime. However, the degree to which increasing the number of threads decreases the runtime varies depending on $k$ (_Fig 5_). Additionally, the average runtime does not always decrease at the same rate at which the number of threads decreases. For example, when $k = 32$, doubling the thread count from 32 to 64 results in a ~48% decrease in average runtime, which _does_ closely reflect the increase in thread count (_Fig. 6_). However, doubling the thread count further from 64 to 128 results in only a ~32% reduction in average runtime.
 
@@ -245,7 +245,7 @@ To compare the memory usage of the tool under different sampling rates and $k$ v
 
 ![Graph showing peak memory usage when analyzing 32-mers from a 100,000 base pair sequence with 1 thread and varying sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/6e9f6dcd639313d89a8e7f06ea2f778e1036bc5b/test/resultGraphs/Average%20Peak%20Memory%20Usage%20to%20Analyze%2032-mers%20from%20%20100%2C000%20Base%20Pairs%20at%20Different%20Sampling%20Rates.png)
 
-**Fig. 9** Comparison of peak memory usage when using 1 thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at different sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Memory usage (MB) measurements are averaged over 10 runs.
+**Fig. 9** Comparison of peak memory usage when using 1 thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at different sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Memory usage (MB) measurements are averaged over 10 runs. Black bars indicate standard deviation.
 
 $k$ value is observed to have very little effect on the peak memory usage of the tool. For all $k$, when $\theta_1 = \theta_2 = 1.0$, the average peak memory usage is always either 3.84 or 3.83 MB (_Fig. 8_). A similar trend can be observed for $\theta_1 = \theta_2 = 0.5$ and $\theta_1 = \theta_2 = 0.999$. The only sampling rate tested for which this trend does not hold is $\theta_1 = \theta_2 = 0.25$. When $\theta_1 = \theta_2 = 0.25$, the average peak memory usage varies from 2.88 to 3.64 MB, depending on the value of $k$. However, whether the average peak memory usage is larger or smaller does not seem to follow any concrete pattern related to $k$. For example, when $k = 32$ and $\theta_1 = \theta_2 = 0.25$, the average peak memory usage is 3.48 MB. When $k = 64$, it decreases to 3.25 MB. However, when $k = 96$, it again increases to 3.64 MB, and further increasing $k$ to 128 results in the smallest average peak memory usage recorded (2.88 MB).
 
