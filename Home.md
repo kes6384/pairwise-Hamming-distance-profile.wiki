@@ -173,7 +173,7 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 **Fig. 2** Comparison of runtime when using one thread to compute the full profile of the first 100,000 base pairs of the _E. coli_ genome with varying $k$. Times (seconds) are averaged over 10 runs.
 
-![Graph showing the time to analyze 32-mers from a 100,000 base pair sequence at different sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/e2e40f1c5c542d26411e89ea04caee599c03e48d/test/resultGraphs/Time%20to%20Analyze%2032-mers%20from%20100%2C000%20Base%20Pair%20Sequence%20at%20Different%20Sampling%20Rates.png)
+![Graph showing the time to analyze 32-mers from a 100,000 base pair sequence at different sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/aac3e6575f0949a414fe9e067259d933bc3ab2c1/test/resultGraphs/samplingRate_32.png)
 
 **Fig. 3** Comparison of runtime when using one thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at varying sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Times (seconds) are averaged over 10 runs.
 
