@@ -169,7 +169,7 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 **Fig. 1** Runtime when using one thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Times (seconds) are averaged over 10 runs.
 
-![Graph showing the time to compute the full profile of 100,000 base pairs with varying k-values](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/e2e40f1c5c542d26411e89ea04caee599c03e48d/test/resultGraphs/Time%20to%20Compute%20Full%20Profile%20of%20100%2C000%20Base%20Pairs%20with%20Different%20k.png)
+![Graph showing the time to compute the full profile of 100,000 base pairs with varying k-values](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/6e9f6dcd639313d89a8e7f06ea2f778e1036bc5b/test/resultGraphs/kValues_fullProfile.png)
 
 **Fig. 2** Comparison of runtime when using one thread to compute the full profile of the first 100,000 base pairs of the _E. coli_ genome with varying $k$. Times (seconds) are averaged over 10 runs.
 
@@ -177,7 +177,7 @@ To compare the runtime effects of varying $k$ values and sampling rates, the fir
 
 **Fig. 3** Comparison of runtime when using one thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at varying sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Times (seconds) are averaged over 10 runs.
 
-![Graph showing the time to analyze the full profile of a 100,000 base pair sequence with different numbers of threads and k of 32](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/e2e40f1c5c542d26411e89ea04caee599c03e48d/test/resultGraphs/Time%20to%20Generate%20the%20Full%20Profile%20of%20100%2C000%20Base%20Pairs%20with%20k%3D32%20and%20Different%20Thread%20Counts.png)
+![Graph showing the time to analyze the full profile of a 100,000 base pair sequence with different numbers of threads and k of 32](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/6e9f6dcd639313d89a8e7f06ea2f778e1036bc5b/test/resultGraphs/threadCounts.png)
 
 **Fig. 4** Comparison of runtime to compute the full profile of 32-mers from the first 100,000 base pairs of the _E. coli_ genome with different numbers of threads. Times (seconds) are averaged over 10 runs.
 
@@ -243,7 +243,7 @@ To compare the memory usage of the tool under different sampling rates and $k$ v
 
 **Fig. 8** Peak memory usage when using 1 thread to analyze the first 100,000 base pairs of the _E. coli_ genome with varying $k$ and sampling rate. Results (MB) are averaged over 10 runs.
 
-![Graph showing peak memory usage when analyzing 32-mers from a 100,000 base pair sequence with 1 thread and varying sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/5dcfdb1b9ae78e44a1c5e34b729748bd8279eb1b/test/resultGraphs/Peak%20Memory%20Usage%20Analyzing%2032-mers%20from%20100%2C000%20Base%20Pairs%20with%201%20Thread%20at%20Different%20Sampling%20Rates.png)
+![Graph showing peak memory usage when analyzing 32-mers from a 100,000 base pair sequence with 1 thread and varying sampling rates](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/6e9f6dcd639313d89a8e7f06ea2f778e1036bc5b/test/resultGraphs/Average%20Peak%20Memory%20Usage%20to%20Analyze%2032-mers%20from%20%20100%2C000%20Base%20Pairs%20at%20Different%20Sampling%20Rates.png)
 
 **Fig. 9** Comparison of peak memory usage when using 1 thread to analyze 32-mers from the first 100,000 base pairs of the _E. coli_ genome at different sampling rates. Sampling rates are recorded as $\theta_1 * \theta_2$. For all sampling rates, $\theta_1 = \theta_2$. Memory usage (MB) measurements are averaged over 10 runs.
 
