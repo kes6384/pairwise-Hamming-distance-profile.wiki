@@ -204,11 +204,11 @@ The tool was also evaluated on the human genome, with different numbers of threa
 
 **Fig. 5** Runtime when using different thread counts to analyze a sketch of the entire human genome at a sampling rate of 0.001 with varying $k$. Times (seconds) are averaged over 3 runs.
 
-![Graph showing the time to analyze 32-mers from the entire human genome at a sampling rate of 0.001*0.001 with varying thread numbers](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/5dcfdb1b9ae78e44a1c5e34b729748bd8279eb1b/test/resultGraphs/Time%20to%20Analyze%2032-mers%20from%20Human%20Genome%20at%20Sampling%20Rate%20of%200.001_0.001%2C%20with%20Different%20Number%20Threads.png)
+![Graph showing the time to analyze 32-mers from the entire human genome at a sampling rate of 0.001*0.001 with varying thread numbers](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/8455b6ad67255c1a7333acc83a43b5c014115161/test/resultGraphs/Time%20to%20Analyze%2032-mers%20from%20Human%20Genome%20at%20Sampling%20Rate%20of%200.001_0.001%2C%20with%20Different%20Number%20Threads%20(1).png)
 
 **Fig. 6** Comparison of runtime when using different numbers of threads to analyze 32-mers from the entire human genome at a sampling rate of 0.001*0.001. Times (seconds) are averaged over 3 runs. Black bars indicate standard deviation.
 
-![Graph showing the time to analyze the entire human genome with 64 threads at a sampling rate of 0.001*0.001 and varying k](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/5dcfdb1b9ae78e44a1c5e34b729748bd8279eb1b/test/resultGraphs/Time%20to%20Analyze%20Human%20Genome%20with%2064%20Threads%20at%20a%20Sampling%20Rate%20of%200.001_0.001%2C%20with%20Different%20k.png)
+![Graph showing the time to analyze the entire human genome with 64 threads at a sampling rate of 0.001*0.001 and varying k](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/8455b6ad67255c1a7333acc83a43b5c014115161/test/resultGraphs/Time%20to%20Analyze%20Human%20Genome%20with%2064%20Threads%20at%20a%20Sampling%20Rate%20of%200.001_0.001%2C%20with%20Different%20k%20(1).png)
 
 **Fig. 7** Comparison of runtime when using 64 threads to analyze the entire human genome at a sampling rate of 0.001*0.001 with different $k$. Times (seconds) are averaged over 3 runs. Black bars indicate standard deviation.
 
