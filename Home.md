@@ -299,4 +299,7 @@ Boxplots were generated based on the actual error and relative error for each sa
 
 **Fig. 15** Heat map of average absolute relative error for different Hamming distances (x-axis) and sampling rates (y-axis). Averages were calculated based on 1,000 replications with $k=32$ and a sequence length of 100,000 base pairs.
 
+![Distribution of true Hamming distance counts of 32-mers from the first 100,000 base pairs of the E. coli genome.](https://github.com/kes6384/pairwise-Hamming-distance-profile/blob/f4d3c1903fa1830ea78be5146d7d7601f13ab1e8/test/groundTruthPlot.png)
+**Fig. 16** Distribution of true Hamming distance counts of 32-mers from the first 100,000 base pairs of the _E. coli_ genome.
+
 ### Discussion
